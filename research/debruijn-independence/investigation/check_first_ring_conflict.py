@@ -4,7 +4,7 @@ from pathlib import Path
 from check_repeated_fibers import build, rotation_minimum
 
 
-def check(m, proof, variants=None):
+def audit(m, text, variants=None, details=False):
     pins, repeated, *_ = build(m,variants=variants)
     mask = (1 << m) - 1
     def completions(x):
@@ -23,7 +23,7 @@ def check(m, proof, variants=None):
             seq.append(orbit>>1)
             orbit=((orbit<<1)&mask) | (orbit>>(m-1))
         return seq
-    kind, *lines = proof.read_text().splitlines()
+    kind, *lines = text.splitlines()
     paths=[[divmod(int(item),2) for item in row.split()] for row in lines]
     assert len(paths)==2 and all(paths)
     centers=set(); claims=set(); pin_words=set()
@@ -54,9 +54,28 @@ def check(m, proof, variants=None):
     print(f'm={m}, paths of {len(paths[0])-1} and {len(paths[1])-1} implications, '
           f'{len(claims)} primitive necklaces, {len(pin_words)} specified words, '
           f'{len(centers)} repeated mask centers {sorted(label(x) for x in centers)}')
-    return sorted(label(x) for x in centers)
+    names=sorted(label(x) for x in centers)
+    return (names,pin_words) if details else names
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('m',type=int);ap.add_argument('proof',type=Path)
-    args=ap.parse_args();check(args.m,args.proof)
+    ap.add_argument('m', type=int)
+    ap.add_argument('proof', type=Path)
+    ap.add_argument('--flip-cover', action='store_true', help='verify an exhaustive set of color-complement conflicts')
+    args=ap.parse_args()
+    if args.flip_cover:
+        import json
+        from itertools import product
+        package=json.loads(args.proof.read_text()); excluded=[]
+        for item in package:
+            phases=item['flips']
+            needed=audit(args.m, item['paths'], {s:(0,b,0) for s,b in phases.items()})
+            assert set(needed)==set(phases)
+            excluded.append(phases)
+        variables=sorted(set().union(*(d.keys() for d in excluded)))
+        for values in product((0,1),repeat=len(variables)):
+            orientation=dict(zip(variables,values))
+            assert any(all(orientation[s]==b for s,b in d.items()) for d in excluded)
+        print(f'all {2**len(variables)} assignments on {len(variables)} implicated centers excluded')
+    else:
+        audit(args.m, args.proof.read_text())
