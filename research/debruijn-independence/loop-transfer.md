@@ -28,7 +28,7 @@ The [rigidity and exchange theorem](investigation/rail-rigidity.md) shows that e
 
 ## How often the straight path works
 
-A second test asks for a simple-graph maximizer on which both paths fail. It uses all maximum patterns on both parity-cycle families, with one clause for each orientation requiring at least one necessary and sufficient condition for that flip to fail. The solver reported unsatisfiable at every even order from 2 through 18. This result for every maximizer has a different scope from the explicit pairs above. Whether every maximizer admits a straight path at arbitrary even order remains open. [Encoding and optional proof-trace generation](verification/rail_check.py)
+A second test asks for a simple-graph maximizer on which both paths fail. It uses all maximum patterns on both parity-cycle families, with one clause for each orientation requiring at least one necessary and sufficient condition for that flip to fail. The solver reported unsatisfiable at every even order from 2 through 18. This result for every maximizer has a different scope from the explicit pairs above. A [four-run induction](investigation/universal-straight-transfer.md) now proves this for every sharp simple set at every even order. [Encoding and optional proof-trace generation](verification/rail_check.py)
 
 The [paired-word theorem](paired-words.md) simplifies the remaining question for every even n. On the path 1ᵗ0ⁿ⁻ᵗ, even-weight words are paired, and odd-weight words have paired interiors with a single symbol at either end. Consequently every set attaining the simple bound already has the required alternating membership on the path. For each odd t, the only remaining possible conflicts after the flip come from the two words
 
@@ -38,6 +38,11 @@ $$
 1^{t-1}0^{n-t}\,1 .
 $$
 
-They are the off-path predecessor and successor of the newly added word. Some coincide with path vertices, in which case their membership after the flip is already known. Reversing the words gives the tests for the other orientation. A proof that the external conflicts vanish for one orientation would transfer every sharp simple-graph solution to a sharp loop-retained solution at the minimum possible distance.
+They are the off-path predecessor and successor of the newly added word. Some coincide with path vertices, in which case their membership after the flip is already known. Reversing the words gives the tests for the other orientation. The four-run induction determines the defect locations and rules out both external conflicts in the orientation selected by the alternating word.
 
 A [sufficient condition using words with one mixed pair](paired-words.md#a-sufficient-condition-for-changing-the-loop-convention) forces all the external conflicts of one orientation to vanish. The unrestricted SAT tests establish this stronger condition at even orders from 4 through 18.
+
+
+## The map need not be onto
+
+For even $n\ge4$ the universal transfer sends each sharp simple set to a different sharp loop-retained set, since the [straight-path uniqueness theorem](investigation/rail-rigidity.md) also gives at most one partner in the reverse direction. At order 16 there are **strictly more** sharp sets in the loop-retained convention. The [loop-retained certificate](certificates/looped-16.bits) has no straight simple partner. On the ascending flip the newly selected word of integer value 3 conflicts with its unchanged successor 6; the descending flip would put the all-zero word next to the unchanged word of value 1. Here integers denote 16-bit words with leading zeros. Neither flip gives an independent set. Every sharp simple set is consequently at distance at least 19 from this particular certificate.

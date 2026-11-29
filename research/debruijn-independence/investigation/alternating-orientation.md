@@ -12,6 +12,8 @@ They are reversals. At $k=h$ these are the two alternating words; exactly one be
 
 **Loops retained.** The pair at $k=0$ is $(0,0)$. From $k=1$ through $h$, every pair is $(1,0)$ if $A_h$ is selected and $(0,1)$ if $B_h$ is selected. Applying this also to the complemented set prescribes one selected and one unselected word at *every* weight $1,\ldots,n-1$, from the choice between the alternating words alone. Consequently two sharp loop-retained sets selecting different alternating words disagree on at least $2(n-1)$ memberships.
 
+A subsequent [endpoint theorem](first-endpoint.md) proves $k_0=1$ for every sharp simple set, so its orientation is visible from weight one in both conventions.
+
 ## Transfer across an interval of even length
 
 For $1\le k\le h-1$ consider the $(n+1)$-bit circle

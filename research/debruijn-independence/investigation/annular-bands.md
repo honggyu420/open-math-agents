@@ -1,0 +1,54 @@
+# Simultaneous saturation on a positive area of the Fourier annulus
+
+Use the notation of [the midpoint coloring](weight-and-radius.md). Let `m=n+1≥7` be odd, `δ=π/m`, `ε=sin(δ/2)`, `b=cos(δ/2)`, and `Z` the rotated binary Fourier amplitude. If the midpoint of a context is `z=x+iy`, its four possible completed amplitudes are `z−iε`, `z+iε`, `z−b`, and `z+b`. These correspond to the two equal-bit completions and the two mixed-bit completions. Begin with the sign of the midpoint imaginary part, choosing one at zero, and use the specified alternating colors on contexts of zero-amplitude necklaces. This initial coloring is sharp on all zero necklaces and all necklaces of modulus at least one.
+
+**Theorem.** Put `h=1/7`, `T=4(1+h)ε²`. Add every necklace with modulus `r` satisfying both of the following conditions:
+
+* `(1+h)/(2b)<r<1−h`.
+* For some integer `j≥0`, `jT≤r²<jT+4hε²`.
+
+There is a single context coloring sharp on every added necklace as well as every zero necklace and every necklace of modulus at least one, for both loop conventions. It can be chosen to preserve or increase the initial cut size. In fact one choice gains at least `(1/1152+o(1))2ⁿ/m²` selected words as `n` tends to infinity. The fraction of all necklaces covered by the theorem is at least
+
+$$
+1-\frac{186/49+o(1)}{m}.
+$$
+
+The fraction here counts necklaces in the explicitly specified radius classes. A total deficit estimate can give a higher count without identifying the individual sharp necklaces: every failing necklace costs at least one in the sum of per-necklace contributions. In particular, the [raw midpoint deficit](midpoint-deficit.md) already bounds its unidentified failing fraction by `(3/4+o(1))/m`. The cardinality estimate for the new construction still falls below the [complemented-rotation lower bound](polygon-recoloring.md). Full sharpness requires control of the remaining necklaces.
+
+## Shared contexts and private repairs
+
+Call a completion in the displayed bands a target. Two targets at a context can demand different signs of the true imaginary part only if they are the vertical pair `z±iε`. Indeed the lateral pair has the same imaginary part. For a vertical and a lateral completion with different signs, both absolute imaginary parts are at most `ε`, while their real parts differ by `b`. The absolute real part of each target then exceeds `b/2`: this follows from `r>(1+h)/(2b)` and `(1+h)²>b⁴+4b²ε²` for `m≥7` (use `ε²<1/20`). If their real signs are opposite, their distance exceeds `b`; if their signs agree, the larger absolute real coordinate exceeds `3b/2>1`. Both alternatives contradict the target conditions. No target shares a zero context, since the nonzero distances from a zero completion are `2ε,1,2b`, all outside the target interval.
+
+If a vertical pair disagrees, then `|y|≤ε` and its squared radii differ by `4ε|y|≤4ε²`. Distinct target bands are separated by a gap of `4ε²`, with the upper endpoint excluded. The two radii must therefore belong to the same band, giving `|y|≤hε`. At such a conflict, either target has true imaginary magnitude between `(1−h)ε` and `(1+h)ε`. By the upper and lower target bounds, its projective angular distance from the real line lies strictly between `δ/2` and `δ`; here `sin δ=2bε`.
+
+In a target necklace the projective samples are spaced by `δ`. At most one sample can have angular distance strictly between `δ/2` and `δ`: two on the same side would be less than `δ` apart, and two on opposite sides would be strictly between `δ` and `2δ` apart. Each target therefore has at most one conflicted context.
+
+Relative to the true imaginary signs on a target, midpoint signs can disagree only at the samples with `|Im Z|≤ε`. Since `r>1/(2b)`, these lie at projective distance strictly below `δ`. There are at most two; if there are two, they are the consecutive endpoints of the unique genuine equal-color edge. A sample exactly on the real axis is the sole susceptible sample and either tie color works. Thus failure requires two consecutive wrong samples. They and their two exterior neighbors have one common midpoint color. At least one of the wrong samples is unconflicted. At that sample the target is the only target completion: the raw sign is wrong for the target, all lateral completions have the raw sign, and the other vertical completion has the raw sign as well. Flip this private context once. This restores one sharp target and changes no other target. Perform one such repair for each initially failing target.
+
+At a changed context `|y|≤ε`. The other vertical completion has radius squared at most `r²+4ε²<(1−h)²+4ε²<1` for `m≥7`. Every touched high-radius completion is therefore lateral, with `|Im Z|≤ε`. A necklace with radius strictly above one has at most one such sample, and either color there remains sharp. A touched unit necklace actually has `|Im Z|<ε`: equality at a lateral unit completion would require its real coordinate to be `±b`, hence the midpoint real coordinate to be `0` or `±2b`. No vertical target at that context can then meet the radius bounds. This strict inequality gives the sole susceptible site on the unit necklace, so the unit and zero prescriptions stay compatible. Neither constant context is changed. Its immediate nonconstant neighbor has one minority bit at an endpoint, with midpoint coordinate of imaginary magnitude `sin(3δ/2)−ε>ε`; such a context cannot be changed either. Consequently the ordinary and split-constant cuts undergo the same cardinality change.
+
+## Cost and a strict gain
+
+Each chosen context initially has two same-colored neighbors along its own failing target necklace. These neighbors remain unchanged since all other repairs are private to other targets. Thus whenever this context is flipped, at least two of its four arc incidences change from monochromatic to bichromatic. The number of bichromatic arcs cannot decrease. The ordinary directed cut has half this cardinality because each context has the same number of incoming and outgoing arcs.
+
+Here is an explicit positive-density set of strictly beneficial repairs. Write `Y=y/ε`, let both endpoint bits of the context be one, and require
+
+$$
+-3/4<x<-2/3,\qquad -1/3<Y<-1/6.
+$$
+
+Keep those contexts whose `11` completion lies in a target band. The following sign checks hold on every compact interior subrectangle for all sufficiently large `m`, so boundary errors do not affect the limiting count. The true imaginary scores of the `11` completion at the two consecutive samples, divided by `ε`, are `Y+1` and `−cos(δ)(Y+1)−2bx`. Both lie strictly between zero and one. The next completion also hides two ones since the context begins with one. At both samples the midpoint sign is zero, giving a failed target. The first sample is private, since `|Y|>h` rules out a target conflict.
+
+The two predecessor and two successor midpoint scores, divided by `ε`, are respectively `1−Y+2x+O(δ²)`, `1−Y+2x−3+O(δ²)`, `1−Y−2x+O(δ²)`, and `1−Y−2x−3+O(δ²)`. These follow by completing the two hidden bits by `00`, rotating in either direction, and then changing the new endpoint bit from zero to one, which subtracts `sin(3δ/2)/ε`. Both predecessor scores and the last successor score are negative in the stated rectangle. All these neighbors retain their raw midpoint colors: their real midpoint coordinates have the form `−x+j+O(δ²)` for a bounded integer `j`, uniformly here, whereas a zero context has real midpoint coordinate `0` or `±b`. Thus the context has at least three neighbors of its old color zero. Its flip alone gains at least one cut word.
+
+Include the complementary contexts, of old color one, as well. No two rectangle contexts of the same old color are adjacent. For the zero-colored class a shift between two such contexts must append one. Since the departing context begins with one, the `11` completion rotates to the `11` completion at the next context, whose real coordinate is `−cos(δ)x+sin(δ)ε(Y+1)>0`. This rules out the negative-`x` rectangle. Complementation proves the other case. The two wrong samples on a target are consecutive, so this selects at most one repair per target. Between opposite-color flips an initially bichromatic arc stays bichromatic, which only increases the gain over summing the flips individually. Carry out all these profitable flips first and then complete the remaining private repairs. The latter cannot decrease the cut by the preceding incidence count.
+
+## Counting radii and repairs
+
+For a uniform circular binary word the planar density on bounded sets is asymptotic to `4/(πm)`. This also holds after conditioning on any fixed number of letters or using half bits at the two hidden positions. The polynomial-frequency estimate in [the annular local limit](polygon-recoloring.md) applies: centering the binary bits changes the frequency scale by a factor of two and removing finitely many factors changes only the bounded translation and constants. The ordinary roots form the same projective grid up to rotation and permutation. Thus one can smooth regions with polynomially many regular boundaries at scale `m⁻⁴`. For the union of squared-radius bands on a fixed disk the total perimeter is `O(m²)`, giving an `O(m⁻²)` area error. For the thin rectangle under `y=εY` the band boundaries are radial graphs with bounded slope, and its total boundary length is `O(m)`; the area error is `O(m⁻³)=o(ε)`. Gaussian integration and the characteristic-function tail estimate then give relative `1+o(1)` accuracy in both areas.
+
+The squared-radius intervals have filling fraction `h/(1+h)=1/8`. The limiting squared-radius interval is `(16/49,36/49)`. Since planar disk area divided by `π` is linear in squared radius, the added band area tends to `π·5/98`. The full unit disk accounts for `(4+o(1))/m` of words. Proper-period words have exponentially small frequency for odd `m`, so replacing words by necklaces preserves these asymptotics. This proves the claimed fraction.
+
+Within the profitable rectangle, the `11` completion has squared radius `x²+ε²(Y+1)²`. On every horizontal line it falls in a band on a fraction tending to `1/8` of the `x` interval, by periodic averaging and the nonvanishing derivative `2x`. The rectangle has area `ε/72`; fixing the two endpoint bits costs a factor of `1/4`. The probability for a uniform context to meet all the requirements is therefore `(1+o(1))·(4/(πm))·(ε/72)·(1/8)·(1/4)`. Multiply by `2ⁿ⁻¹` contexts and by two for the complementary class to obtain `(1/1152+o(1))2ⁿ/m²` profitable flips. Taking expanding compact interior rectangles gives the same lower asymptotic coefficient.
+
+The [finite checker](check_annular_bands.py) enumerates the target necklaces, flips private contexts, and tests sharpness and total gain in both loop conventions. Near a band boundary it checks cyclotomic identities before accepting an exact tie. For example, from this directory run `python3 check_annular_bands.py 9 13 15 17 19`.

@@ -4,7 +4,7 @@ At even order $n\ge4$ a sharp full solution must match the weight-one necklace o
 $$
 2\le p\le n-1,\qquad \min(p,n+1-p)\equiv 0\pmod2 .
 $$
-Conversely, every such $p$ admits consistent matching and color choices through weights one and two, with no collisions among their weight-three targets, when $n\ge6$. This classifies what those first two layers alone can enforce. A globally sharp set requires further conditions.
+Conversely, every such $p$ admits consistent matching and color choices through weights one and two, with no collisions among their weight-three targets, when $n\ge6$. This classifies what those first two layers alone can enforce. For a globally sharp set the [endpoint theorem](first-endpoint.md) proves that only $p=2$ and $p=n-1$ remain.
 
 To see necessity, reversal interchanges $p$ and $n+1-p$, so choose $p\le n/2$. The positions $1,n$ both touch the deleted adjacent-two-ones necklace. Completing a single-one matching word with another one gives the two cyclic distances $p,m-p$. Integrating the [split-constant color equation](necklace-matchings.md) along the single-one path makes the color of a context with a one at position $j$ equal to
 $$
