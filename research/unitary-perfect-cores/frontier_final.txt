@@ -1,0 +1,10 @@
+180625 class 0 mod 8 excluded True states 0
+180625 class 4 mod 8 excluded True states 806
+233523 class 0 mod 4 excluded True states 276
+600625 class 2 mod 4 excluded True states 291
+750141 class 0 mod 4 excluded True states 1243
+819025 class 0 mod 4 excluded True states 141
+819025 class 2 mod 4 excluded True states 1201
+845883 class 0 mod 4 excluded True states 1350
+Further complete exclusions: 6
+Remaining cores: [75625, 264627]

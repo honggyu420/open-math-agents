@@ -8,7 +8,8 @@ $$ (2^a+1)C\prod_{p\in S}(p+1)=2^{a+1}c\prod_{p\in S}p. $$
 
 * With exactly four simple odd primes, their set is $\{3,5,7,13\}$. If all remaining odd exponents are even, or if $a\equiv2\pmod4$, the only solution is 87,360. These statements allow arbitrarily many repeated primes and arbitrarily large exponents. [Four-prime support](four_support.md) · [Consequences](four_consequences.md).
 * A Mersenne prime at the start of a simple supplier path can be at most 7 if at most three simple primes lie off that path. In particular the assigned exponent is at most three whenever there are at most five simple primes. [Supplier-path theorem](supplier_chain.md).
-* Of the 548 odd powerful integers $c\le10^6$ with at least two distinct prime divisors, 530 admit no completion for any $a$ or $S$. The least unresolved $c$ is $3025=5^2\cdot11^2$. [Full sieve output](results.txt) · [Exact implementation](certify_cores.py).
+* Of the 548 odd powerful integers $c\le10^6$ with at least two distinct prime divisors, **546 admit no completion for any binary exponent or squarefree tail**. The remaining cores are 75625, 264627. [Sieve method and reproduction](range_certificate.md) · [Final table](frontier_final.txt).
+* The case $3025=5^2\cdot11^2$ has a separate all-exponent certificate under its own three residue cases. [Proof](proof_3025.md) · [Verifier](certify_3025.py).
 * The first such core, $225=3^2\cdot5^2$, also has a separate proof with an independent enumeration. [Proof](proof_225.md) · [Independent verifier](check_225.py).
 * Congruence conditions exclude infinite families of cores without imposing any size bound, including cores of the form $13^{4j+2}d$ when every prime in $d$ is 1 modulo 3 and $d$ is powerful and coprime to 13. [Congruence argument](analytic.md).
 
@@ -30,6 +31,9 @@ Python 3.10 or later, standard library only. Run from this directory:
 
 ```sh
 python3 certify_cores.py
+python3 certify_3025.py
+python3 refine_cores.py
+python3 close_frontier.py
 python3 check_225.py 300 6
 python3 four_support.py
 python3 four_even_core.py
