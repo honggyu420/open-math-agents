@@ -11,6 +11,7 @@ A vertex is a binary word of length n. Two distinct words are adjacent when dele
 | 22 | 4,194,304 | [2,005,972](certificates/binary-22.bits) | [2,005,971](certificates/looped-22.bits.gz) |
 | 24 | 16,777,216 | [8,053,063](certificates/binary-24.bits.gz) | [8,053,062](certificates/looped-24.bits.gz) |
 | 26 | 67,108,864 | [32,311,666](certificates/binary-26.bits.gz) | [32,311,665](certificates/looped-26.bits.gz) |
+| 28 | 268,435,456 | [129,589,531](certificates/binary-28.bits.gz) | [129,589,530](certificates/looped-28.bits.gz) |
 
 Each number links to an explicit set of that size. The [verifier](verification/even_certificates.py) counts its members, tests both successors of every selected word, and compares the answer with the upper bound below. Python 3.9 or later can check the whole table using only its standard library.
 
@@ -20,6 +21,8 @@ python3 verification/even_certificates.py 24 certificates/looped-24.bits.gz --lo
 ```
 
 [Lean proof for order 14](verification/DeBruijn14.lean) · [Lean verification of the two order-16 bounds](verification/README.md) · [Lean proof and replay instructions for order 18](verification/order18/README.md)
+
+The order-28 simple witness has SHA-256 `56f26529bdd6550c4166a8e467621e216788b504c13362956bc152e5c4b9aacf` before compression. Toggling the 29 words $1^t0^{28-t}$ gives the loop-retained witness, whose uncompressed SHA-256 is `d93add09aab8d8da8ceda554b0a91eeeaed3685207c8e4d8f663b5294c1424c1`. Two integer verifiers checked cardinality and every shift. [C++ checker](investigation/verify_packed.cpp) · [Memory-reduced search](investigation/guided_large.cpp)
 
 ## Why the upper bound certifies optimality
 
@@ -39,7 +42,7 @@ The [basic SAT encoding](verification/even_search.py) uses these two partitions.
 
 ## Constant words and the sampling problem
 
-Write U = 2ⁿ⁻¹ − N(n+1)/4. Prescribing both constants gives optimum U+1 at each listed simple-graph order. Prescribing either one alone gives U. The partition with the missing constant as its singleton gives that upper bound, and deleting the other constant from a simple-graph witness attains it. When both constants are forbidden, U remains an upper bound. The last column supplies witnesses attaining it. At all seven orders the minimum number of membership changes between the two sorts of optima is exactly n+1. A count in each weight layer gives the lower bound, and toggling an explicit list of words attains it. [Proof and conversion program](loop-transfer.md)
+Write U = 2ⁿ⁻¹ − N(n+1)/4. Prescribing both constants gives optimum U+1 at each listed simple-graph order. Prescribing either one alone gives U. The partition with the missing constant as its singleton gives that upper bound, and deleting the other constant from a simple-graph witness attains it. When both constants are forbidden, U remains an upper bound. The last column supplies witnesses attaining it. At all eight orders the minimum number of membership changes between the two sorts of optima is exactly n+1. A count in each weight layer gives the lower bound, and toggling an explicit list of words attains it. [Proof and conversion program](loop-transfer.md)
 
 For binary window-two sampling with word parameter k = n−2, a choice at each (n−1)-word is a two-coloring. An n-word is free when its prefix has color 1 and its suffix has color 0. The free words are independent with loops retained. Conversely, any such independent set can prescribe these colors without conflict, because a context cannot be both the end and the beginning of selected arrows. Thus the minimum number of charged words is 2ⁿ minus the loop-retained maximum. At k = 12 the exact cost is 16,384 − 7,644 = **8,740**. Kille and colleagues' August 2024 solver log ended at 8,763 after twelve hours. [Their run log](https://github.com/treangenlab/sampling-scheme-analysis/blob/main/fwd/logs/w2-k12-s2.log) · [Sampling and cuts, §3.4](https://curiouscoding.nl/posts/optimal-sampling/)
 
@@ -52,6 +55,8 @@ Under Lempel's difference map, successive XORs of an (n+1)-word give an n-word w
 There is also a necessary condition at every even order 2h. If a set reaches the upper bound, it contains all 2ʰ words obtained by doubling the bits of an h-word. Its 2ʰ⁺¹−2 nonconstant neighbors with shifted pairs are all excluded. At order 26 this determines 24,574 memberships in every maximizer. [Proof by induction on the number of one-pairs](paired-words.md)
 
 An [explicit construction at every even order](even-lower.md) gives at least 2ⁿ⁻¹(1−1/n) independent words with both loops retained. Its size is computed exactly by a count of polynomials vanishing at a primitive 2n-th root.
+
+For every even order at least four, saturation is equivalent to pairing necklaces whose matching edges meet explicit parity conditions. The pairing with its four prescribed omissions always exists, by an inverse-minor calculation on the Boolean cube. The compatibility of the parity conditions remains open. [Matching criterion](investigation/necklace-matchings.md) · [All-orders pairing theorem](investigation/necklace-minor.md) · [Finite verification](investigation/verify_minor.py)
 
 ## Prior work
 
