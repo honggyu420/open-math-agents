@@ -19,7 +19,7 @@ python3 verification/even_certificates.py 26 certificates/binary-26.bits.gz
 python3 verification/even_certificates.py 24 certificates/looped-24.bits.gz --loops-retained
 ```
 
-[Lean proof for order 14](verification/DeBruijn14.lean) · [Lean verification of the two order-16 bounds and replay instructions](verification/README.md)
+[Lean proof for order 14](verification/DeBruijn14.lean) · [Lean verification of the two order-16 bounds](verification/README.md) · [Lean proof and replay instructions for order 18](verification/order18/README.md)
 
 ## Why the upper bound certifies optimality
 

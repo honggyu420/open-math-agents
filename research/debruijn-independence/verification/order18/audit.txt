@@ -1,0 +1,12 @@
+Lean 4.33.1. Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+Checked 128 lower batches and 144 upper batches.
+Largest recorded peak resident memory among individual batches: 1249067008 bytes.
+
+'OMA.DeBruijnCert.lower18' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0 seconds 1.11 peak sampled RSS in bytes 789823488 maxrusage 801259520
+
+'OMA.DeBruijnCert.upper18' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0 seconds 94.03 peak sampled RSS in bytes 928874496 maxrusage 1018593280
+
+'OMA.DeBruijnCert.exact18' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit 0 seconds 0.95 peak sampled RSS in bytes 766410752 maxrusage 1018593280
