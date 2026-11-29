@@ -1,0 +1,152 @@
+[
+  {
+    "word": 0,
+    "weight": 0,
+    "resolution_chains": 7
+  },
+  {
+    "word": 128,
+    "weight": 1,
+    "resolution_chains": 15
+  },
+  {
+    "word": 136,
+    "weight": 2,
+    "resolution_chains": 84
+  },
+  {
+    "word": 144,
+    "weight": 2,
+    "resolution_chains": 64
+  },
+  {
+    "word": 160,
+    "weight": 2,
+    "resolution_chains": 83
+  },
+  {
+    "word": 164,
+    "weight": 3,
+    "resolution_chains": 1112
+  },
+  {
+    "word": 168,
+    "weight": 3,
+    "resolution_chains": 487
+  },
+  {
+    "word": 170,
+    "weight": 4,
+    "resolution_chains": 195
+  },
+  {
+    "word": 192,
+    "weight": 2,
+    "resolution_chains": 492
+  },
+  {
+    "word": 200,
+    "weight": 3,
+    "resolution_chains": 7916
+  },
+  {
+    "word": 204,
+    "weight": 4,
+    "resolution_chains": 2266
+  },
+  {
+    "word": 208,
+    "weight": 3,
+    "resolution_chains": 10010
+  },
+  {
+    "word": 210,
+    "weight": 4,
+    "resolution_chains": 7203
+  },
+  {
+    "word": 212,
+    "weight": 4,
+    "resolution_chains": 9915
+  },
+  {
+    "word": 216,
+    "weight": 4,
+    "resolution_chains": 8528
+  },
+  {
+    "word": 218,
+    "weight": 5,
+    "resolution_chains": 693
+  },
+  {
+    "word": 224,
+    "weight": 3,
+    "resolution_chains": 3636
+  },
+  {
+    "word": 228,
+    "weight": 4,
+    "resolution_chains": 16756
+  },
+  {
+    "word": 232,
+    "weight": 4,
+    "resolution_chains": 9749
+  },
+  {
+    "word": 234,
+    "weight": 5,
+    "resolution_chains": 545
+  },
+  {
+    "word": 236,
+    "weight": 5,
+    "resolution_chains": 3567
+  },
+  {
+    "word": 238,
+    "weight": 6,
+    "resolution_chains": 108
+  },
+  {
+    "word": 240,
+    "weight": 4,
+    "resolution_chains": 587
+  },
+  {
+    "word": 244,
+    "weight": 5,
+    "resolution_chains": 364
+  },
+  {
+    "word": 246,
+    "weight": 6,
+    "resolution_chains": 97
+  },
+  {
+    "word": 248,
+    "weight": 5,
+    "resolution_chains": 156
+  },
+  {
+    "word": 250,
+    "weight": 6,
+    "resolution_chains": 86
+  },
+  {
+    "word": 252,
+    "weight": 6,
+    "resolution_chains": 62
+  },
+  {
+    "word": 254,
+    "weight": 7,
+    "resolution_chains": 75
+  },
+  {
+    "word": 255,
+    "weight": 8,
+    "resolution_chains": 69
+  }
+]
