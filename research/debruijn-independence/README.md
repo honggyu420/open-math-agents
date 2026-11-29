@@ -16,6 +16,12 @@ A vertex is a binary word of length n. Two distinct words are adjacent when dele
 
 At **order 36**, a separate descent-mask certificate proves the simple maximum is **33,431,096,791**. Its unique straight transfer gives the loop-retained maximum **33,431,096,790**. A Fibonacci-indexed table stores the membership rule in 3,019,728 uncompressed bytes. The same construction gives verified simple lower bounds of 2,082,402,101 at order 32 and 8,344,501,030 at order 34. Those two bounds are best possible among rules that use only nonempty descent positions. [Certificates, proof and reproduction](investigation/descent-quotient.md)
 
+An explicit rule now attains the exact induced maximum at **every even order with n+1 coprime to 15** for words whose 10 positions change parity at most five times. The number of descents is unrestricted. At order 22 this family contains 4,192,448 of the 4,194,304 binary words. [Five-block theorem and exhaustive table check](investigation/prime-selector-five-table.md)
+
+At orders 32 and 34, explicit binary-word corrections now exceed the maximum possible using only descent positions and weight. [Current unrestricted lower bounds, corrections and verifier](investigation/descent-repairs.md) · [Limits of descent positions, weight and substring counts](investigation/descent-observations.md). A separate construction is sharp on every repeated fiber at order 32 and isolates its remaining losses to two adjacent necklace-distance layers. [Construction with a localized deficit](investigation/frontier-local-patch.md) · [Periodic block construction](investigation/frontier-frames.md)
+
+At every even order the best independent set obtained after any noninjective affine transformation of the binary coordinates has size exactly \(2^{n-1}-N(n-1)+2\). Taking adjacent bit differences attains it. Another exactly solved family comes from matching 10 pairs in a ballot walk. [Linear quotients](investigation/linear-quotients.md) · [Ballot construction](investigation/ballot-words.md)
+
 Each number in the table links to an explicit set of that size. The [verifier](verification/even_certificates.py) counts its members, tests both successors of every selected word, and compares the answer with the upper bound below. Python 3.9 or later can check the whole table using only its standard library.
 
 ```sh

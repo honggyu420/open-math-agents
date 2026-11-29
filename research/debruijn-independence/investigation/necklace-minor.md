@@ -5,6 +5,8 @@ Let the binary de Bruijn graph have even order $n\ge4$, and put $m=n+1$. Make a 
 **Theorem.** At every odd $m\ge5$ this necklace graph has a matching covering every vertex except
 $[0^m]$, $[1^m]$, $[0^{m-2}11]$, and $[1^{m-2}00]$. It also has a perfect matching if all four vertices are retained.
 
+Kramer, Lastaria and Zagaglia Salvi proved existence of the unrestricted perfect matching in this rotation-quotient graph for odd lengths in 2010. Their result concerns the incidence matching. The context parity conditions are an additional requirement for sharp de Bruijn independence. [Primary paper](https://doi.org/10.1016/j.disc.2010.01.014)
+
 **Prior construction and both straight paths.** This existence result also follows from Patricia Hersh and Anne Schilling's symmetric chain decomposition of binary necklaces. Their Theorem 2.12 and Corollary 3.3 give the following more specific matching that avoids every nonconstant label of the forms $0^a1^b$ and $1^b0^a$. [Primary paper](https://plhersh.math.ncsu.edu/SCD.pdf)
 
 Write $C_t=[1^t0^{m-t}]$ for the longest chain. A second chain has members $D_t=[1^{t-1}0^{m-t-1}10]$, $2\le t\le m-2$. At its top the Lyndon representative is $1^{m-3}010$, using the paper's order $1\prec0$. Its two zeros are cyclically paired with its isolated one and the first one of the initial run. It cannot have a parent at rank $m-1$, since that rank lies on the longest chain. Turning its remaining unmatched ones off from right to left, as in Corollary 3.3, gives exactly the displayed chain. The vertex $D_t$ neighbors both $C_{t-1}$ and $C_{t+1}$, by removing its isolated one or filling its isolated zero.

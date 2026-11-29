@@ -69,7 +69,7 @@ def windows(word, m):
     return result
 
 
-def check(m, native=None, proof=None, only=None, variants=None):
+def check(m, native=None, proof=None, only=None, variants=None, selected=None, ordered=False, prefer=None):
     decisions, repeated, _, _, _ = build(m, only, variants)
     if native:
         # Fixed little-endian interchange of 64-bit integers. The native solver
@@ -81,7 +81,12 @@ def check(m, native=None, proof=None, only=None, variants=None):
             for w in sorted(repeated):
                 stream.write(struct.pack('<Q', w))
             stream.seek(0)
-            subprocess.run([native, *([proof] if proof else [])], stdin=stream, check=True)
+            export = ['--write-selected', selected] if selected else []
+            if prefer:
+                export.extend(['--prefer-descent', prefer])
+            if ordered:
+                export.append('--ordered')
+            subprocess.run([native, *([proof] if proof else []), *export], stdin=stream, check=True)
         return
     touched = {rotation_minimum(2*x+b, m)[0] for x in decisions for b in (0, 1)} - repeated
     constraints = Clauses()
@@ -126,6 +131,9 @@ if __name__ == '__main__':
     parser.add_argument('m', type=int, nargs='+')
     parser.add_argument('--native', help='path to compiled first_ring_2sat.cpp for large cases')
     parser.add_argument('--write-conflict', help='write two implication paths for an unsatisfiable native run')
+    parser.add_argument('--prefer-descent', help='prefer a raw order-32 descent seed and report forced changes')
+    parser.add_argument('--ordered', action='store_true', help='impose the compulsory ascending ordered-word choices')
+    parser.add_argument('--write-selected', help='export a native solution as sorted little-endian uint32 words')
     parser.add_argument('--only-center', action='append', help='use only the named primitive mask block, repeatable')
     parser.add_argument('--variant', action='append', default=[], metavar='MASK:START:FLIP:RIGHT',
                         help='choose distinguished mark index, color inversion and correction endpoint')
@@ -136,5 +144,11 @@ if __name__ == '__main__':
         variants[name] = int(start), int(flip), int(right)
     if args.write_conflict and (not args.native or len(args.m) != 1):
         parser.error('--write-conflict requires one m and --native')
+    if args.write_selected and (not args.native or len(args.m) != 1):
+        parser.error('--write-selected requires one m and --native')
+    if args.ordered and not args.native:
+        parser.error('--ordered requires the native solver')
+    if args.prefer_descent and (not args.native or args.m != [33]):
+        parser.error('--prefer-descent requires one native order-32 run, m=33')
     for m in args.m:
-        check(m, args.native, args.write_conflict, args.only_center, variants)
+        check(m, args.native, args.write_conflict, args.only_center, variants, args.write_selected, args.ordered, args.prefer_descent)

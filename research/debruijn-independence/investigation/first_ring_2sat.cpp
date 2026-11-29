@@ -2,6 +2,7 @@
 // Compile with c++ -O3 -std=c++20 first_ring_2sat.cpp -o first_ring_2sat
 // and run python3 check_repeated_first_ring.py --native ./first_ring_2sat 33.
 #include <algorithm>
+#include <bit>
 #include <cstdint>
 #include <iostream>
 #include <fstream>
@@ -80,6 +81,8 @@ struct Graph {
     }
 };
 
+#include "frontier_preference.hpp"
+
 static vector<U> trace(U v, const vector<U>& parent) {
     vector<U> path{v};
     while(parent[v]!=v) { v=parent[v]; path.push_back(v); }
@@ -129,7 +132,17 @@ static void write_conflict(const Graph& g, const vector<signed char>& fixed,
 
 int main(int argc, char** argv) {
     try {
-        if(argc>2)throw runtime_error("expected at most one optional conflict-output path");
+        const char* conflict_path=nullptr;
+        const char* selected_path=nullptr;
+        bool ordered=false;
+        const char* prefer_seed=nullptr;
+        for(int i=1;i<argc;++i) {
+            if(string(argv[i])=="--write-selected" && i+1<argc && !selected_path) selected_path=argv[++i];
+            else if(string(argv[i])=="--prefer-descent" && i+1<argc && !prefer_seed)prefer_seed=argv[++i];
+            else if(string(argv[i])=="--ordered") ordered=true;
+            else if(!conflict_path && string(argv[i])!="--write-selected" && string(argv[i])!="--prefer-descent") conflict_path=argv[i];
+            else throw runtime_error("expected [conflict-output] [--write-selected path] [--ordered] [--prefer-descent bitmap]");
+        }
         int m=read64(); W pin_count=read64(), repeated_count=read64();
         if (m<3 || m>33 || !(m%2)) throw runtime_error("native solver supports odd m <= 33");
         W mask=(W(1)<<m)-1; U word_mask=mask>>1;
@@ -158,6 +171,22 @@ int main(int argc, char** argv) {
             return it==words.end() || *it!=w ? absent : U(it-words.begin()); };
         vector<signed char> fixed(words.size(),-1);
         Graph g;
+        auto is_ordered_member=[](U w) {
+            // 00, 01, 11 at every aligned pair, except 0*1* with odd weight.
+            return (((w>>1)&~w&0x55555555U)==0) &&
+                   !((w&(w+1U))==0 && std::popcount(w)%2);
+        };
+        auto ordered_pin=[&](U w) {
+            if(is_ordered_member(w))return 1;
+            for(U y:{U((w<<1)&word_mask),U(((w<<1)&word_mask)|1U),
+                     w>>1,U((w>>1)|(1U<<(m-2)))})
+                if(y!=w && is_ordered_member(y))return 0;
+            return -1;
+        };
+        if(ordered)for(U k=0;k<words.size();++k) {
+            int b=ordered_pin(words[k]);
+            if(b>=0)g.imply(2*k+(1-b),2*k+b);
+        }
         for(W v:pins) { U k=lookup(v>>1),b=v&1; fixed[k]=b; g.imply(2*k+(1-b),2*k+b); }
         for(W neck:touched) {
             U ids[33]; int anchor=-1;
@@ -177,13 +206,17 @@ int main(int argc, char** argv) {
         g.assemble(2*words.size());
         U conflict=0;
         auto bits=g.assignment(conflict);
+        if(prefer_seed && m!=33)throw runtime_error("descent preference requires order 32");
+        if(prefer_seed && !bits.empty())choose_with_descent_seed(g,words,fixed,ordered_pin,ordered,prefer_seed,bits);
         cout<<"m="<<m<<", "<<touched.size()<<" primitive neighbors, "<<words.size()<<" distinct words, ";
         if(bits.empty() && !words.empty()) { cout<<"no simultaneous sharp extension\n";
-            if(argc==2)write_conflict(g,fixed,words,conflict,argv[1]);
+            if(conflict_path)write_conflict(g,fixed,words,conflict,conflict_path);
             return 0; }
         size_t sum=0;
         for(U k=0;k<words.size();++k) {
             if(fixed[k]>=0 && fixed[k]!=bits[k])throw runtime_error("changed pin");
+            if(ordered && ordered_pin(words[k])>=0 && ordered_pin(words[k])!=bits[k])
+                throw runtime_error("violated an ordered-word choice");
             if(!bits[k])continue;
             ++sum;
             for (U b=0;b<2;++b) {
@@ -194,6 +227,17 @@ int main(int argc, char** argv) {
         for(W neck:touched) {
             int count=0;for(int j=0;j<m;++j){count+=bits[lookup(neck>>1)];neck=rotate(neck);}
             if(count!=(m-1)/2)throw runtime_error("bad primitive necklace count");
+        }
+        if(selected_path) {
+            ofstream output(selected_path,ios::binary);
+            if(!output)throw runtime_error("could not open selected-word output");
+            for(U k=0;k<words.size();++k)if(bits[k]) {
+                const U word=words[k];
+                unsigned char bytes[4];
+                for(int j=0;j<4;++j)bytes[j]=static_cast<unsigned char>(word>>(8*j));
+                output.write(reinterpret_cast<const char*>(bytes),4);
+            }
+            if(!output)throw runtime_error("could not write selected words");
         }
         cout<<"simultaneous sharp extension, "<<sum<<" selected\n";
     } catch(const exception& e) { cerr<<e.what()<<'\n';return 1; }
