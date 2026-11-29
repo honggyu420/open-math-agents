@@ -49,6 +49,8 @@ Pontus von Brömssen conjectured that this upper bound is attained at every even
 
 Under Lempel's difference map, successive XORs of an (n+1)-word give an n-word with exactly two complementary lifts. Only the all-one fiber can contain distinct adjacent lifts. Thus any size-s independent set downstairs lifts to an independent set of size at least 2s−1 upstairs. Conversely, if an odd-order maximum set contains exactly one alternating word and is closed under complement on all other words, its projection is independent. At most one endpoint of a projected edge can be the exceptional word, so a potential edge can be lifted while prescribing its endpoint in that fiber. The projection has size one half of the original size plus one half. Constructing such a maximizer at each odd order n+1 would settle the even conjecture. [Lempel's original homomorphism](https://doi.org/10.1109/T-C.1970.222859)
 
+There is also a necessary condition at every even order 2h. If a set reaches the upper bound, it contains all 2ʰ words obtained by doubling the bits of an h-word. Its 2ʰ⁺¹−2 nonconstant neighbors with shifted pairs are all excluded. At order 26 this determines 24,574 memberships in every maximizer. [Proof by induction on the number of one-pairs](paired-words.md)
+
 An [explicit construction at every even order](even-lower.md) gives at least 2ⁿ⁻¹(1−1/n) independent words with both loops retained. Its size is computed exactly by a count of polynomials vanishing at a primitive 2n-th root.
 
 ## Prior work

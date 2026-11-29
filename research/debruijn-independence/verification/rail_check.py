@@ -27,7 +27,21 @@ def forbidden_flip_clause(n, leading_ones):
     return sorted(-lit for lit in conditions)
 
 
-def run(n, solver, proof):
+def forbidden_mixed_clause(n, orientation):
+    """The straight chain with the same mixed pair is always excluded."""
+    bad = []
+    h = n // 2
+    for j in range(h):
+        for u in range(1 << (h - 1)):
+            half = format(u, '0{}b'.format(h - 1)) if h > 1 else ''
+            word = ''.join(a * 2 for a in half[:j]) + orientation + ''.join(a * 2 for a in half[j:])
+            shifted_paired = all(word[k] == word[k + 1] for k in range(1, n - 1, 2))
+            if not shifted_paired:
+                bad.append(-(int(word, 2) + 1))
+    return bad
+
+
+def run(n, solver, proof, mixed=False):
     if n < 2 or n % 2:
         raise ValueError('order must be positive and even')
     with tempfile.TemporaryDirectory() as folder:
@@ -41,7 +55,9 @@ def run(n, solver, proof):
             for line in original:
                 out.write(line)
             for orientation in (False, True):
-                print(*forbidden_flip_clause(n, orientation), 0, file=out)
+                clause = (forbidden_mixed_clause(n, '10' if orientation else '01') if mixed
+                          else forbidden_flip_clause(n, orientation))
+                print(*clause, 0, file=out)
         print(f'n={n}, {variables} variables, {count} clauses', flush=True)
         command = [solver, '-q', '--no-witness', str(target)]
         if proof:
@@ -57,6 +73,7 @@ if __name__ == '__main__':
     parser.add_argument('order', type=int)
     parser.add_argument('--solver', default='cadical')
     parser.add_argument('--proof', type=Path)
+    parser.add_argument('--single-mixed', action='store_true', help='test uniform selection of every nonexceptional word with one mixed pair of one orientation')
     args = parser.parse_args()
-    outcome = run(args.order, args.solver, args.proof)
-    print('All saturated simple witnesses admit a straight-chain flip.' if outcome else 'A counterexample exists.')
+    outcome = run(args.order, args.solver, args.proof, args.single_mixed)
+    print('All saturated simple witnesses satisfy the tested property.' if outcome else 'A counterexample exists.')

@@ -27,3 +27,15 @@ The [script](verification/loop_transfer.py) checks both endpoints across the who
 ## How often the straight path works
 
 A second test asks for a simple-graph maximizer on which both paths fail. It uses all maximum patterns on both parity-cycle families, with one clause for each orientation requiring at least one necessary and sufficient condition for that flip to fail. The solver reported unsatisfiable at every even order from 2 through 18. This result for every maximizer has a different scope from the explicit pairs above. Whether every maximizer admits a straight path at arbitrary even order remains open. [Encoding and optional proof-trace generation](verification/rail_check.py)
+
+The [paired-word theorem](paired-words.md) simplifies the remaining question for every even n. On the path 1ᵗ0ⁿ⁻ᵗ, even-weight words are paired, and odd-weight words have paired interiors with a single symbol at either end. Consequently every set attaining the simple bound already has the required alternating membership on the path. For each odd t, the only remaining possible conflicts after the flip come from the two words
+
+$$
+0\,1^t0^{n-t-1}
+\qquad\text{and}\qquad
+1^{t-1}0^{n-t}\,1 .
+$$
+
+They are the off-path predecessor and successor of the newly added word. Some coincide with path vertices, in which case their membership after the flip is already known. Reversing the words gives the tests for the other orientation. A proof that the external conflicts vanish for one orientation would transfer every sharp simple-graph solution to a sharp loop-retained solution at the minimum possible distance.
+
+A [sufficient condition using words with one mixed pair](paired-words.md#a-sufficient-condition-for-changing-the-loop-convention) forces all the external conflicts of one orientation to vanish. The unrestricted SAT tests establish this stronger condition at even orders from 4 through 18.
