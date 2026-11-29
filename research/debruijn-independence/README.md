@@ -56,7 +56,13 @@ There is also a necessary condition at every even order 2h. If a set reaches the
 
 An [explicit construction at every even order](even-lower.md) gives at least 2ⁿ⁻¹(1−1/n) independent words with both loops retained. Its size is computed exactly by a count of polynomials vanishing at a primitive 2n-th root.
 
-For every even order at least four, saturation is equivalent to pairing necklaces whose matching edges meet explicit parity conditions. The pairing with its four prescribed omissions always exists, by an inverse-minor calculation on the Boolean cube. The compatibility of the parity conditions remains open. [Matching criterion](investigation/necklace-matchings.md) · [All-orders pairing theorem](investigation/necklace-minor.md) · [Finite verification](investigation/verify_minor.py)
+For every even order at least four, saturation is equivalent to pairing necklaces whose matching edges meet explicit parity conditions. The pairing with its four prescribed omissions follows from Hersh and Schilling’s symmetric chains of binary necklaces. An independent proof uses an inverse minor on the Boolean cube. The compatibility of the parity conditions remains open. [Matching criterion](investigation/necklace-matchings.md) · [All-orders pairing theorem](investigation/necklace-minor.md) · [Finite verification](investigation/verify_minor.py)
+
+The directed cut must also satisfy constraints invisible to ordinary matching. Every sharp set selects exactly one of the two alternating words. More generally it is sharp on specified periodic cycles for every proper divisor of the order. The constraints can be propagated one Hamming weight at a time. [Periodic-cycle theorem](investigation/periodic-tests.md) · [Layer recursion](investigation/layer-sweep.md) · [Algebraic degree of the required cut](investigation/algebraic-degree.md)
+
+A second approach gives an explicit cut saturating every necklace with zero Fourier amplitude or amplitude at least one. The remaining necklaces have amplitude strictly between zero and one. Extending this cut can require changing contexts on which the original sign appeared unambiguous. Two contexts forced to have opposite colors both have midpoint score exactly $1/2$ at **every** even order. [Fourier construction and scope](investigation/weight-and-radius.md) · [Obstruction at $1/2$](investigation/midpoint-obstruction.md) · [Number of forced sign changes](investigation/forced-midpoint-changes.md) · [Reversal asymmetry](investigation/reversal.md)
+
+A different all-even construction recolors cycles of the complemented rotation. For every even order at least eight its certified size strictly improves on the earlier explicit Fourier lower bound. The asymptotic gain over that construction is $(2\pi^2+o(1))2^n/n^4$. [Recoloring proof](investigation/parity-recoloring.md) · [Local limit proof](investigation/small-ball.md) · [Finite improvements](investigation/orbit-extensions.md)
 
 ## Prior work
 

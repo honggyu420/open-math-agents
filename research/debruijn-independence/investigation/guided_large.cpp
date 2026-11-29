@@ -87,7 +87,7 @@ struct Search {
     }
     using OrbitWords = std::array<Word, 31>;
     OrbitWords orbit_words(const Orbit &o) const {
-        OrbitWords words;
+        OrbitWords words{};
         Word v = o.first;
         for (unsigned i = 0; i < o.len; ++i) {
             words[i] = v;
