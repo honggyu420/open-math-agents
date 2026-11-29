@@ -7,7 +7,7 @@ These two constructions beat the best rule based on the positions of 10, even wh
 | Order | Best descent-only size | Gain | New certified lower bound | Gap to upper bound |
 | ---: | ---: | ---: | ---: | ---: |
 | 32 | 2,082,402,101 | 457 | **2,082,402,558** | 5,797 |
-| 34 | 8,344,501,030 | 221 | **8,344,501,251** | 6,634 |
+| 34 | 8,344,501,030 | 258 | **8,344,501,288** | 6,597 |
 
 <!-- end results -->
 
@@ -15,7 +15,7 @@ With constant loops retained, the same changes give independent sets one word sm
 
 Each certificate toggles the listed binary words in the corresponding [verified descent construction](descent-quotient.md). Each word appears once. Since all unchanged selected words were already independent, it suffices to check the two successors and the two predecessors of each newly added word, ignoring a possible constant self-loop. The [standalone Python checker](check_descent_patch.py) does this directly on binary strings. [Order 32 changes](../certificates/descent-32-repair.txt.gz) · [Order 34 changes](../certificates/descent-34-repair.txt.gz)
 
-Every circle that attained its individual bound in the starting sets still attained it in the certified corrections examined here. For this audit a changed word can affect only its two circle completions. Enumerating those completions and the repeated fibers is enough to check that the improvements preserve all former equalities.
+Every circle that attained its individual bound in the starting sets still attained it in the certified corrections examined here. The optional `--circle-check` audits this assertion directly. A changed word can affect only its two circle completions. Enumerating those completions and the repeated fibers is enough to check that the improvements preserve all former equalities.
 
 ## Finding and combining local changes
 
