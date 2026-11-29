@@ -6,8 +6,8 @@ These two constructions beat the best rule based on the positions of 10, even wh
 
 | Order | Best descent-only size | Gain | New certified lower bound | Gap to upper bound |
 | ---: | ---: | ---: | ---: | ---: |
-| 32 | 2,082,402,101 | 455 | **2,082,402,556** | 5,799 |
-| 34 | 8,344,501,030 | 154 | **8,344,501,184** | 6,701 |
+| 32 | 2,082,402,101 | 457 | **2,082,402,558** | 5,797 |
+| 34 | 8,344,501,030 | 221 | **8,344,501,251** | 6,634 |
 
 <!-- end results -->
 
