@@ -65,3 +65,31 @@ Run the complete finite proof and direct graph checks with
 ~~~sh
 python3 investigation/check_prime_selector_five_table.py --audit --graphs 16 18 22 28
 ~~~
+
+## A ten-entry finite extension at order 22
+
+At \(m=23\) there are 2,786 nonempty circular descent masks up to rotation. The universal table handles 2,784; the two others have seven odd gaps. One cannot simply keep its memberships and fill in the two missing circles. On marks \(0,3,6,9,12,15,18\), the lower leaders on the seven respective deletions are \(3,6,9,0,15,6,0\). Their descent-start omission bits are \(0,0,0,1,0,1,0\). The first, second and closing odd arcs have equal endpoint bits, forcing at least three defects.
+
+A finite repair keeps every one- and three-block decision, revises **eight** of the 224 five-block leaders, and supplies leaders for both seven-block necklaces. Each of the [ten table entries](prime-selector22-repair.json) gives a marked circle, its former leader (null for an absent circle), and its new leader. Use the rotated correction on each rotation. The other necklaces continue to use the universal table.
+
+The [integer checker](check_prime_selector22.py) verified the deletion equations for every necklace, every outgoing shift pattern, all 4,194,304 words by their exact linear multiplicities, and equality with the unrestricted upper bound. This gives the complete simple maximum **2,005,972** and loop-retained maximum **2,005,971** at order 22. These numerical values were previously certified by a binary membership bitmap; the extension supplies a shorter description based on the all-order theorem.
+
+## A criterion for the next odd block count
+
+The substitution step is independent of the number five. For any odd \(s\ge3\), suppose a selector is available at \(s-2\) blocks and that after deleting a singleton block its parity side depends only on the right ends of the surviving blocks. Choose a leader on each pure \(s\)-point odd-gap circle consistently with those lower deletion forecasts. On \(s+1\) points test the same substitution identity as above, with \(p,q\) consecutive in the same block and reference indices now \(0,\ldots,s-1\). If the identity always holds, choosing the winner among rightmost representatives extends the selector to *all* \(s\)-block circles. The within-block and singleton-deletion proof above applies without alteration, since the return trip from \(q\) to \(p\) is still odd. This does not guarantee that a prescribed lower selector passes the tests.
+
+One source of freedom for such a next step is to move a winning representative left inside its own block. For example at five blocks, fix the right endpoints of the other four blocks and let \(r\) be the winning endpoint. For any earlier mark \(r'\) in its block, compute the new winning representative after replacing \(r\) by \(r'\). An internal choice \(x\) is safe on deletion of \(r\) if every possible remaining endpoint \(r'\ge x\) either wins in its own block or loses to a block at odd clockwise distance from \(r\). In either case the new winner is on the same parity side of \(r\) as \(x\). It suffices to impose a cutoff above the last unsafe coordinate, computed over all feasible replacement coordinates independently of which internal marks are currently present. Additional cutoffs depending only on the five right endpoints preserve compatibility by the same monotone-quantile argument as at three blocks. Finding choices that satisfy the seven- and eight-point tests is a remaining existence problem.
+
+## Replaying and extending the search
+
+Two further full certificates retain every universal one- and three-block decision. They store the chosen mark's index on each circular mask with at least five odd gaps, in the necklace order used by the checker. At order 28 this takes 8,930 indices and 3,393 compressed bytes. At order 30 it takes 27,476 indices and 9,680 compressed bytes. The full integer replay recovers simple maxima 129,589,531 and 519,552,496 and loop-retained maxima one smaller. These were previously known numerical values. The compact certificates also establish that a single all-order lower rule extends at both orders. [Order 28](../certificates/prime-selector-28.ranks.gz) · [Order 30](../certificates/prime-selector-30.ranks.gz) · [Full-check script](check_prime_selector_extension.py)
+
+The [residual synthesizer](synthesize_prime_selector.py) builds an exact DIMACS problem with one candidate winner variable per admissible mark of a residual necklace. It fixes every one- and three-block choice, requires exactly one remaining winner per necklace, and excludes every incompatible pair of choices across one deletion. Use the following commands from the companion root.
+
+~~~sh
+python3 investigation/check_prime_selector_extension.py 28 30
+python3 investigation/synthesize_prime_selector.py 29 /tmp/order28.cnf --z3 /path/to/z3 --ranks /tmp/order28.ranks.gz
+python3 investigation/synthesize_prime_selector.py 41 /tmp/length41-first.cnf --max-marks 7 --z3 /path/to/z3 --seconds 120
+~~~
+
+The optional mark limit solves only a downward-closed set of layers. For an unrestricted prime run omit it. The Python reference stores the rotations of residual necklaces in memory, which limits its use at high order. At \(m=41\) the unrestricted problem has 9,030,450 nonempty mask necklaces. The [universal table synthesizer](synthesize_prime_selector_table.py) separately reproduces the five-/six-point chamber search. Its Boolean formula can be solved with any DIMACS solver; the original table's verification uses only the Python standard library.

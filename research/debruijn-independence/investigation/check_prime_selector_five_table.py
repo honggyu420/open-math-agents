@@ -92,18 +92,18 @@ def choose_mask(m, marks):
     return None
 
 
-def all_masks(n):
+def all_masks(n, chooser=choose_mask, complete=False):
     from descent_search import necklaces
     from math import prod
     m = n+1
     assert m % 2 and m % 3 and m % 5
     def selection(marks):
-        a = choose_mask(m, marks)
+        a = chooser(m, marks)
         if a is None:
             return None
         r = (a-1) % m
         if len(marks) > 1:
-            b = choose_mask(m, tuple(x for x in marks if x != a))
+            b = chooser(m, tuple(x for x in marks if x != a))
             assert b is not None
             if (a-r-1) % m % 2 != 1-((b-a) % m % 2):
                 r = (a+1) % m
@@ -114,13 +114,13 @@ def all_masks(n):
         D = tuple(i for i in range(m) if bits >> i & 1)
         if not D:
             continue
-        a = choose_mask(m, D)
+        a = chooser(m, D)
         if a is not None:
             full += 1
             assert m == period
             for j in D:
                 if j != a:
-                    b = choose_mask(m, tuple(x for x in D if x != j))
+                    b = chooser(m, tuple(x for x in D if x != j))
                     assert b is not None and (a-j) % m % 2 == (b-j) % m % 2
         if len(D) == 1:
             continue
@@ -157,7 +157,13 @@ def all_masks(n):
             full_cycles += num//s
     d = (m-21)//2
     bnd = 128*sum((d-i+1)*comb(i+5,5)*3**i for i in range(d+1))
-    assert 2*(simple-1) == (n//2)*full_cycles+bnd
+    if complete:
+        from math import gcd
+        necklaces_count = sum(2**gcd(i,m) for i in range(m))//m
+        assert full == sum(1 for mask,_ in necklaces(m) if mask)
+        assert vertices == 2**n and 4*(simple-1) == 2**m-necklaces_count
+    else:
+        assert 2*(simple-1) == (n//2)*full_cycles+bnd
     print(f"n={n}, {full} full masks, {boundary} boundary masks, {vertices} vertices, "
           f"simple maximum {simple}, looped maximum {simple-1}", flush=True)
     choose_mask.cache_clear()

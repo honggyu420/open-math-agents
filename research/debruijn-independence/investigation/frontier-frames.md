@@ -41,7 +41,7 @@ To preserve **every** necklace in the earlier first neighborhood, start with the
 | Distinct necklaces simultaneously certified sharp | **18,779,672** |
 | Distinct selected words in the union, including the compulsory family | **238,041,838** |
 
-The order-32 problem has 260,301,176 binary necklaces of length 33. These results give simultaneous phases on a subset of them. The [descent certificate](descent-quotient.md) gives a larger global numerical lower bound.
+The order-32 problem has 260,301,176 binary necklaces of length 33. The [three-center obstruction](frontier-local-patch.md#three-prescribed-centers-already-prevent-a-full-extension) proves that some of the selected phases must change to achieve global sharpness. The [descent certificate](descent-quotient.md) gives a larger global numerical lower bound.
 
 ## Reproduction
 

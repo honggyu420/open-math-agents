@@ -8,7 +8,7 @@ import gzip
 from pathlib import Path
 
 
-def verify(n, bitmap_path, patch_path, base_size=None):
+def verify(n, bitmap_path, patch_path, base_size=None, loops=False):
     fib = [1, 2]
     while len(fib) < n:
         fib.append(fib[-1] + fib[-2])
@@ -18,7 +18,7 @@ def verify(n, bitmap_path, patch_path, base_size=None):
     def seed(word):
         rank = sum(fib[j] for j in range(n-1) if word[j:j+2] == '10')
         if not rank:
-            return word.count('1') % 2 == 0
+            return word.count('1') % 2 == int(loops)
         return bool(bitmap[rank//8] & (1 << (rank%8)))
 
     with gzip.open(patch_path, 'rt', encoding='ascii') as f:
@@ -30,7 +30,7 @@ def verify(n, bitmap_path, patch_path, base_size=None):
     for x in added:
         for bit in '01':
             for y in (x[1:]+bit, bit+x[:-1]):
-                if x != y:
+                if loops or x != y:
                     assert not (seed(y) ^ (y in flips)), (x, y)
     removed = len(flips)-len(added)
     gain = len(added)-removed
@@ -46,5 +46,6 @@ if __name__ == '__main__':
     parser.add_argument('bitmap', type=Path)
     parser.add_argument('patch', type=Path)
     parser.add_argument('--base-size', type=int)
+    parser.add_argument('--loops', action='store_true', help='verify against the loop-retained starting set')
     a = parser.parse_args()
-    verify(a.order, a.bitmap, a.patch, a.base_size)
+    verify(a.order, a.bitmap, a.patch, a.base_size, a.loops)
