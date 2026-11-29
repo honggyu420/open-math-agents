@@ -1,4 +1,4 @@
-"""Test saturation of the binary even-order necklace bound with one loop vertex."""
+"""Test saturation of the binary even-order necklace bound with both constant words selected."""
 import sys
 from pathlib import Path
 
