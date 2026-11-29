@@ -1,0 +1,21 @@
+# A smaller existence problem at prime circle lengths
+
+Let \(m=n+1\ge5\) be prime. Write \([a]_m\) for the residue in \(0,\ldots,m-1\), and let \(\chi(a)=[a]_m\bmod 2\). On the cycle of \(m\) sites, consider the nonempty subsets \(D\) with no consecutive sites. These are precisely the possible positions of descents of a nonconstant binary circle. Seek a choice \(a(D)\in D\) that commutes with every rotation. Require, for \(|D|\ge2\) and every \(j\in D\) different from \(a(D)\), that
+\[
+ \chi(a(D)-j)=\chi(a(D\setminus\{j\})-j).
+\]
+In other words, on deleting a mark that was not chosen, the old and new choices must be at distances of the same parity from the deleted mark, measured clockwise. The choice itself is allowed to change.
+
+**Sufficiency.** Such a choice at \(m\) proves the original even-order conjecture at \(n=m-1\). The method also characterizes exactly those solutions of the [descent-mask problem](descent-quotient.md) whose selection bit flips whenever the entire nonempty visible mask is translated one place inside its window.
+
+For a proposed defect bond \(r\), the maximum pattern on omission sites is
+\[
+ H_r(i)=[i-r-1]_m\bmod2.
+\]
+Its only two consecutive zeros are at \(r,r+1\). For \(j\ne r\) its values at \(j,j+1\) are complementary and \(H_r(j)=\chi(r-j)\). For each \(D\), choose \(r(D)=a(D)-1\) or \(a(D)+1\). For either choice and any other mark \(j\), the bit at \(j\) is \(1-\chi(a(D)-j)\), since nonadjacency keeps the distance away from the wrap in both directions. At \(j=a(D)\) the two choices give opposite bits. If \(|D|\ge2\), choose the side so that the bit there is \(1-\chi(a(D\setminus\{j\})-j)\). For a singleton, choose either side consistently under rotation.
+
+For each \(j\in D\) the patterns attached to \(D\) and \(D\setminus\{j\}\) now agree at **both** omissions \(j,j+1\), as long as the latter set is nonempty. These are exactly the omissions unable to see mark \(j\). Any nonempty visible mask has a completion with both hidden bonds empty. All other completions add a mark on one of the two hidden bonds. The agreement just proved makes the selection bit a function of the visible mask alone. A singleton visible mark at one-based position \(s\) selects exactly when \(s\) is even: either defect adjacent to the singleton gives the same bits away from its two endpoints. For empty visible masks choose the even-weight monotone words. The one-mark circles and constants then attain their bounds as in the descent-quotient proof. Every other circle has period \(m\) and exactly \((m-1)/2\) selected windows. This proves the assertion.
+
+For the characterization, suppose an equivariant solution is required to change membership when a nonempty visible mask translates by a step without losing any mark. On a circle with at least two marks, consecutive omissions translate the visible mask unchanged in shape whenever they both see all marks. The two endpoints of an actual mark also see identical shapes, in the two adjacent translations, because they both hide the same mark. Thus the defect edge must join a full-view omission to a one-hidden omission, or two omissions hiding different marks. In both cases it is immediately before or after a mark. Conversely, if every circle's defect is next to a mark, two translations of a fixed nonempty linear shape can be compared in the completion with both hidden bonds empty. If both translations fit, the corresponding omissions see all the same marks, so the edge between them cannot be the defect. The two bits are opposite. For singletons this is the position-parity rule. Choosing one mark adjacent to the defect in a fixed clockwise preference order recovers \(a(D)\), and agreement across deleting a hidden mark gives the displayed condition.
+
+With an external ordering of the sites one can always choose its first element in \(D\), since deletion of any other mark leaves the choice unchanged. A fixed external ordering loses rotation equivariance. For prime \(m\) every nonempty allowed set has full period, so selecting equivariant representatives poses no difficulty in isolation. Compatibility on deletion across all sets is the unresolved part. At composite \(m\) repeated masks add a separate obstruction described by the exact loss formula.
