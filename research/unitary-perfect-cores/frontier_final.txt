@@ -20,5 +20,21 @@ multiple of four, lacking 7 1 True
 multiple of four, lacking 13 2 True
 multiple of four, lacking 19 1 True
 multiple of four, required primes present 7176 True
-Further complete exclusions: 7
-Remaining cores: [264627]
+All exponents 1 through 96 excluded.
+a odd: excluded (115157 states)
+a = 2 modulo 4: excluded (5 states)
+v2(a) = 2: excluded (73260 states)
+v2(a) = 3: excluded (8510 states)
+v2(a) = 4: excluded (1 states)
+v2(a) = 5: excluded (0 states)
+v2(a) = 6: excluded (0 states)
+v2(a) = 7: excluded (0 states)
+v2(a) = 8: excluded (0 states)
+v2(a) = 9: excluded (0 states)
+v2(a) = 10: excluded (0 states)
+v2(a) = 11: excluded (0 states)
+v2(a) = 12: excluded (0 states)
+v2(a) = 13: excluded (0 states)
+v2(a) >= 14: excluded (90615 states)
+Further complete exclusions: 8
+Remaining cores: []

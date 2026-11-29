@@ -51,6 +51,10 @@ def main():
         from certify_75625 import main as check_75625
         check_75625()
         unresolved.remove(75625)
+    if 264627 in unresolved:
+        from certify_264627 import main as check_264627
+        check_264627()
+        unresolved.remove(264627)
     print("Further complete exclusions:", len(frontier)-len(unresolved))
     print("Remaining cores:", sorted(unresolved))
 
