@@ -31,12 +31,16 @@ def placement(a, b, c):
     return If(And(b == 1, c == 1), 3, 1)
 
 
-def refined_placement(a, b, c):
+def refined_placement(a, b, c, cover_triples=False):
     """Split the demanded first gap so that every fourth-layer balance is one."""
     even_b = If(And(b < c, c < a), a - 1, a - 2)
-    odd_b = If(b == 1, If(a <= c, 2, 1), If(b > a, a - (b + c) / 2, 2))
+    unit_slot = 2 if cover_triples else If(a <= c, 2, 1)
+    odd_b = If(b == 1, unit_slot, If(b > a, a - (b + c) / 2, 2))
     even_a = If(odd(b), odd_b, even_b)
     odd_a = If(c == 1, a - 2, If(a == b, a - c - 1, If(a < b, a - c + 1, b + 1)))
+    if cover_triples:
+        odd_a = If(And(c == 1, a > b, b > 1, odd(b)), b,
+                   If(And(a == b, c > 1, c < a, odd(c)), a - c + 1, odd_a))
     raw = If(odd(a), odd_a, even_a)
     return If(raw < 1, 1, If(raw > a - 1, a - 1, raw))
 
@@ -92,13 +96,15 @@ def fourth_balance(gaps, rule):
     return count(obligations)
 
 
-def fourth_query():
+def fourth_query(cover_triples=False):
     gaps = Ints('a b c d')
     m = Sum(gaps)
     solver = Solver()
     # No condition on the relative sizes or order of the four gaps.
+    def rule(a, b, c):
+        return refined_placement(a, b, c, cover_triples)
     solver.add(*(g >= 1 for g in gaps), m >= 7, odd(m),
-               fourth_balance(gaps, refined_placement) != 1)
+               fourth_balance(gaps, rule) != 1)
     return solver
 
 
@@ -134,6 +140,11 @@ def verify_incidence():
     print(result)
     if result != unsat:
         raise RuntimeError('refined placement did not pass the unbounded check')
+    print('fourth-layer imbalance after satisfying the projected triples:')
+    repaired = fourth_query(cover_triples=True).check()
+    print(repaired)
+    if repaired != unsat:
+        raise RuntimeError('second-slot repair did not pass the unbounded check')
 
 
 if __name__ == '__main__':
@@ -141,8 +152,9 @@ if __name__ == '__main__':
     from pathlib import Path
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--smt2', type=Path, help='export the refined rule counterexample query')
+    parser.add_argument('--cover-triples', action='store_true', help='export the second-slot repair')
     options = parser.parse_args()
     if options.smt2:
-        options.smt2.write_text('(set-logic QF_LIA)\n' + fourth_query().to_smt2())
+        options.smt2.write_text('(set-logic QF_LIA)\n' + fourth_query(options.cover_triples).to_smt2())
     else:
         verify_incidence()

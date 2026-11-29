@@ -24,6 +24,8 @@ python3 verification/loop_transfer.py 26 certificates/binary-26.bits.gz
 
 The [script](verification/loop_transfer.py) checks both endpoints across the whole graph. The recurrence gives the lower bound for every pair of optima at these orders. The construction establishes existence of a pair at minimum distance.
 
+The [rigidity and exchange theorem](investigation/rail-rigidity.md) shows that every transfer at distance $n+1$ is one of these two chains. At most one such partner exists in either direction for $n\ge4$. Given any sharp pair, the same theorem computes the minimum distance between sharp sets that preserve all of its common memberships.
+
 ## How often the straight path works
 
 A second test asks for a simple-graph maximizer on which both paths fail. It uses all maximum patterns on both parity-cycle families, with one clause for each orientation requiring at least one necessary and sufficient condition for that flip to fail. The solver reported unsatisfiable at every even order from 2 through 18. This result for every maximizer has a different scope from the explicit pairs above. Whether every maximizer admits a straight path at arbitrary even order remains open. [Encoding and optional proof-trace generation](verification/rail_check.py)

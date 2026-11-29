@@ -12,19 +12,23 @@ from itertools import combinations
 from math import comb
 
 
-def split_three(a, b, c):
+def split_three(a, b, c, cover_triples=False):
     """Split the demanded distance a of an oriented three-one necklace."""
     if a % 2 == 0:
         if b % 2 == 0:
             q = a - 1 if b < c < a else a - 2
         elif b == 1:
-            q = 2 if a <= c else 1
+            q = 2 if cover_triples or a <= c else 1
         elif b > a:
             q = a - (b + c) // 2
         else:
             q = 2
+    elif cover_triples and c == 1 and a > b > 1 and b % 2:
+        q = b
     elif c == 1:
         q = a - 2
+    elif cover_triples and a == b and 1 < c < a and c % 2:
+        q = a - c + 1
     elif a == b:
         q = a - c - 1
     elif a < b:
@@ -47,20 +51,20 @@ def cores(n, k):
             yield word, length, gaps
 
 
-def choose_position(n, weight, a, gaps):
+def choose_position(n, weight, a, gaps, cover_triples=False):
     if weight == 1:
         return n - 1
     if weight == 2:
         half = a // 2
         return half + int(half % 2 == 1 and half > gaps[0])
     if weight == 3:
-        return split_three(a, *gaps)
+        return split_three(a, *gaps, cover_triples=cover_triples)
     # The upper necklaces here have weight five. The induced graph does not
     # constrain them, so each required fourth-layer run may split at its start.
     return 1
 
 
-def construct(n):
+def construct(n, cover_triples=False):
     if n < 6 or n % 2:
         raise ValueError("choose an even order n >= 6")
     context_mask = (1 << (n - 1)) - 1
@@ -77,7 +81,7 @@ def construct(n):
             start, end = colors[left], colors[right]
             split_at_zero = int(weight == 1)
             required = ((a - 1) % 2) ^ start ^ end ^ split_at_zero
-            chosen = choose_position(n, weight, a, gaps) if required else None
+            chosen = choose_position(n, weight, a, gaps, cover_triples) if required else None
             assert chosen is None or 1 <= chosen < a
             current = start
             for q in range(1, a):
@@ -108,8 +112,8 @@ def shifts_are_independent(n, selected, retain_loops):
     return True
 
 
-def check(n):
-    simple, looped = construct(n)
+def check(n, cover_triples=False):
+    simple, looped = construct(n, cover_triples)
     assert all(bin(x).count("1") <= 4 for x in simple)
     assert shifts_are_independent(n, simple, False)
     assert shifts_are_independent(n, looped, True)
@@ -120,12 +124,28 @@ def check(n):
     assert upper == n * n * (n * n - 3 * n + 14) // 48
     assert len(looped) == upper
     assert len(simple) == upper + 1
+    if cover_triples:
+        for gap in range(3, n-4, 2):
+            u = (3 << (gap-1)) | 1
+            its_reverse = int(format(u, f"0{n}b")[::-1], 2)
+            assert u in simple and its_reverse in simple
+        if n == 10:
+            from pathlib import Path
+            certificate = Path(__file__).resolve().parents[1] / "certificates/binary-10-projection.bits"
+            data = certificate.read_bytes()
+            assert len(data) == 128
+            full = {x for x in range(1 << n) if (data[x//8] >> (x%8)) & 1}
+            assert len(full) == 466 and shifts_are_independent(n, full, False)
+            assert {x for x in full if bin(x).count("1") <= 3} == {
+                x for x in simple if bin(x).count("1") <= 3}
     return len(simple), len(looped)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("orders", type=int, nargs="+")
-    for order in parser.parse_args().orders:
-        simple_count, looped_count = check(order)
+    parser.add_argument("--cover-triples", action="store_true", help="use the split rule compatible with the projected triples")
+    options = parser.parse_args()
+    for order in options.orders:
+        simple_count, looped_count = check(order, options.cover_triples)
         print(f"n={order} simple={simple_count} loop-retained={looped_count}", flush=True)
