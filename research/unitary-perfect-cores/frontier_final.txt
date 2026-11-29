@@ -6,5 +6,19 @@
 819025 class 0 mod 4 excluded True states 141
 819025 class 2 mod 4 excluded True states 1201
 845883 class 0 mod 4 excluded True states 1350
-Further complete exclusions: 6
-Remaining cores: [75625, 264627]
+a=1..95 excluded; bound with 3 absent 17346560/9205083
+odd, lacking 7 1 True
+odd, lacking 13 2 True
+odd, lacking 19 1 True
+odd, lacking 43 59 True
+odd, required primes present 3092 True
+twice an odd integer, lacking 7 1 True
+twice an odd integer, lacking 13 6 True
+twice an odd integer, lacking 19 4 True
+twice an odd integer, required primes present 41510 True
+multiple of four, lacking 7 1 True
+multiple of four, lacking 13 2 True
+multiple of four, lacking 19 1 True
+multiple of four, required primes present 7176 True
+Further complete exclusions: 7
+Remaining cores: [264627]

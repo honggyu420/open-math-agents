@@ -47,6 +47,10 @@ def main():
         if all(any(a % m == r for r, m in retained)
                for a in range(period) if a % 60 in frontier[c]):
             unresolved.remove(c)
+    if 75625 in unresolved:
+        from certify_75625 import main as check_75625
+        check_75625()
+        unresolved.remove(75625)
     print("Further complete exclusions:", len(frontier)-len(unresolved))
     print("Remaining cores:", sorted(unresolved))
 

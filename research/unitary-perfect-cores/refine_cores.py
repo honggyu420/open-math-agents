@@ -32,6 +32,23 @@ def can_divide_seed(p, residue, period, period_primes):
     return multiple % 2 == 0 and (residue - multiple // 2) % gcd(multiple, period) == 0
 
 
+def seed_quotient_residues(residue, period):
+    """All possible (2^a+1)/G residues modulo 3 after the fixed factor G."""
+    common = gcd(2**residue + 1, 2**period - 1)
+    modulus = 3 * common
+    first = pow(2, residue, modulus)
+    step = pow(2, period, modulus)
+    value = first
+    residues = set()
+    while True:
+        # 2^a+1 is divisible by G, and reduction modulo 3G gives its
+        # quotient modulo 3 even when 3 itself divides G.
+        residues.add(((value + 1) // common) % 3)
+        value = value * step % modulus
+        if value == first:
+            return residues
+
+
 def root_divisors(capacities, horizon):
     """Enumerate allowed odd parts d of p+1 with 2*d <= horizon+1."""
     divisors = [(1, ())]
@@ -46,20 +63,24 @@ def root_divisors(capacities, horizon):
     return divisors
 
 
-def packed_paths(counts, choices, large_path):
+def packed_paths(counts, choices, large_path, reserve=()):
     """Maximize root products subject to every odd-prime capacity.
 
     Unused units may each start a separate root beyond the horizon. A
     finite root replaces all of its reserved large-path factors by its
     own path bound; only replacements increasing the product are needed.
     """
-    primes = tuple(counts)
-    capacity = tuple(counts[q] for q in primes)
-    fallback = large_path ** sum(capacity)
-    gains = {(0,) * len(primes): Fraction(1)}
+    # Encode the used quantities in separate binary fields. A guard bit
+    # per field makes an exact simultaneous componentwise capacity check.
+    width = max(counts.values(), default=1).bit_length() + 2
+    guard = 1 << (width - 1)
+    units = {q: 1 << (width*i) for i, q in enumerate(counts)}
+    guards = sum(guard * unit for unit in units.values())
+    bias = sum((guard - 1 - counts[q]) * unit for q, unit in units.items())
+    fallback = large_path ** sum(counts.values())
+    gains = {0: Fraction(1)}
     for used, bounds in choices.items():
         usage = Counter(used)
-        vector = tuple(usage[q] for q in primes)
         copies = min(counts[q] // e for q, e in usage.items())
         baseline = large_path ** len(used)
         # A packing can choose at most 'copies' distinct roots from this
@@ -68,16 +89,27 @@ def packed_paths(counts, choices, large_path):
                         if x > baseline]
         if not improvements:
             continue
+        vector = sum(units[q] * e for q, e in usage.items())
         previous = list(gains.items())
         repeat_gain = Fraction(1)
         for k, improvement in enumerate(improvements, start=1):
             repeat_gain *= improvement
-            for available, gain in previous:
-                key = tuple(a + k * b for a, b in zip(available, vector))
-                if all(x <= limit for x, limit in zip(key, capacity)):
-                    value = gain * repeat_gain
-                    if value > gains.get(key, 0):
-                        gains[key] = value
+            delta = k*vector
+            for used_state, gain in previous:
+                key = used_state + delta
+                if (key + bias) & guards:
+                    continue
+                value = gain * repeat_gain
+                if value > gains.get(key, 0):
+                    gains[key] = value
+    if reserve:
+        # At least one compatible unit must pay the unsupplied binary seed.
+        # It can neither start a finite root nor count as a root beyond H.
+        unit_set = sum(units[q] for q in reserve)
+        reserve_guards = unit_set * guard
+        best = max(gain for used, gain in gains.items()
+                   if (used + unit_set + bias) & reserve_guards != reserve_guards)
+        return fallback * best / large_path
     return fallback * max(gains.values())
 
 
@@ -116,7 +148,8 @@ def forced_support(core, residue, period, unique_seed, reject_nonbinary):
 
 
 def excludes_class(c, residue, period, *, cutoff=CUTOFF, lower=LOWER,
-                   state_limit=STATE_LIMIT, exact_seed_order=True, accelerated=False, packed=False):
+                   state_limit=STATE_LIMIT, exact_seed_order=True, accelerated=False, packed=False,
+                   strict_paths=False):
     """Exclude a residue class for a >= lower; return (excluded, states)."""
     if cutoff < 2 or lower < 1 or period < 1 or state_limit < 1:
         raise ValueError("cutoff >= 2 and positive lower, period, state_limit are required")
@@ -128,6 +161,7 @@ def excludes_class(c, residue, period, *, cutoff=CUTOFF, lower=LOWER,
     mersenne_tail = 1 / (1 - Fraction(4, 2**first_large_exponent - 2))
     large_path = telescope(horizon + 1)
     period_primes = tuple(q for q, _ in factor(2 * period))
+    residual_seed = seed_quotient_residues(residue, period) if packed else set()
 
     @lru_cache(maxsize=8192)
     def seed_candidate(p):
@@ -163,26 +197,95 @@ def excludes_class(c, residue, period, *, cutoff=CUTOFF, lower=LOWER,
                 power *= 2
         return sorted(roots)
 
+    @lru_cache(maxsize=60_000)
+    def constrained_path(p, multipliers, three_free, depth=4):
+        if unique_seed and p % 3 == 2:
+            return Fraction(p + 1, p)
+        ordinary = path_bound(p, three_free)
+        if not depth:
+            return ordinary
+        # Every larger even multiplier is at least 32. For the finite list,
+        # bound the first viable child recursively and later children by
+        # their telescoping geometric bound. The unused-capacity relaxation
+        # stays valid throughout the recursion.
+        rest = telescope(32*p - 1)
+        first = True
+        for m in multipliers:
+            child = m*p - 1
+            if telescope(child) <= rest:
+                break
+            if m % p == 0 or (not three_free and child % 3 == 2):
+                continue
+            if child in unavailable or not could_be_prime(child):
+                continue
+            if unique_seed and child % 3 == 2 and not seed_candidate(child):
+                continue
+            if first:
+                upper = constrained_path(child, multipliers, three_free, depth - 1)
+                first = False
+            elif unique_seed and child % 3 == 2:
+                upper = Fraction(child + 1, child)
+            else:
+                upper = telescope(child)
+            rest = max(rest, upper)
+        return min(ordinary, Fraction(p + 1, p) * rest)
+
+    @lru_cache(maxsize=8192)
+    def actual_seed(p):
+        return can_divide_seed(p, residue, period, period_primes)
+
+    def reserved_units(scanned, cap):
+        # None means no reservation is required. An empty set means that
+        # the residual seed cannot be represented with the remaining primes.
+        if not packed or 1 in residual_seed or 3 in cap or (3 not in unavailable and scanned < 3):
+            return None
+        if 2 not in residual_seed:
+            return set()
+        return {q for q in cap if q % 3 == 2 and actual_seed(q)}
+
     def below_target(scanned, cap, roots, odd_ratio):
+        reserve = reserved_units(scanned, cap)
+        if reserve == set():
+            return True
         counts = Counter(cap)
         options = {q: [] for q in counts}
         binary = binary_bound
         if packed:
             # The denominator of the reduced odd ratio is odd. Its numerator
             # retains every factor of two in the selected shifted components.
-            forced_lower = (odd_ratio.numerator & -odd_ratio.numerator).bit_length() - 2
-            if forced_lower > lower:
-                binary = Fraction(2**forced_lower + 1, 2**forced_lower)
+            n, d = odd_ratio.as_integer_ratio()
+            forced_lower = (n & -n).bit_length() - 2
+            # Since (N/D)(1+2^-a) <= 2, we also have 2^a >= N/(2D-N).
+            gap = 2*d - n
+            needed_power = (n + gap - 1) // gap
+            allowed = max(lower, forced_lower, (needed_power - 1).bit_length())
+            allowed += (residue - allowed) % period
+            if allowed > lower:
+                binary = Fraction(2**allowed + 1, 2**allowed)
         fixed = odd_ratio * binary * mersenne_tail
         packable = packed and prod(n+1 for n in counts.values()) <= 2048
         groups = {}
+        if strict_paths:
+            # A scanned or initially known q cannot regain any used capacity.
+            # An unseen noncore prime can be used only once, even if selected.
+            def possible_multiplier(m):
+                for q, e in factor(m):
+                    if q == 2:
+                        continue
+                    available = counts[q] if q <= scanned or q in unavailable else 1
+                    if e > available:
+                        return False
+                return True
+            multipliers = tuple(m for m in range(2, 31, 2) if possible_multiplier(m))
         # An unscanned 3 may itself become a Mersenne root. Once it is
         # scanned, any capacity to use it must be recorded explicitly in cap.
         three_free = 3 in cap or (scanned < 3 and 3 not in unavailable)
         for p, used in roots:
             if p <= scanned:
                 continue
-            if packed and unique_seed and p % 3 == 2:
+            if strict_paths:
+                bound = constrained_path(p, multipliers, three_free)
+            elif packed and unique_seed and p % 3 == 2:
                 bound = Fraction(p + 1, p)  # The exceptional prime is terminal.
             else:
                 bound = path_bound(p, three_free)
@@ -194,12 +297,18 @@ def excludes_class(c, residue, period, *, cutoff=CUTOFF, lower=LOWER,
             else:
                 fixed *= bound
         upper = fixed
+        margins = []
         for q, count in counts.items():
             choices = options[q] + [large_path] * count
-            upper *= prod(sorted(choices, reverse=True)[:count])
+            top = sorted(choices, reverse=True)[:count]
+            upper *= prod(top)
+            if reserve and q in reserve:
+                margins.append(top[-1])
+        if margins:
+            upper /= min(margins)
         if upper < 2:
             return True
-        return packable and fixed * packed_paths(counts, groups, large_path) < 2
+        return packable and fixed * packed_paths(counts, groups, large_path, reserve) < 2
 
     def visit(scanned, cap, odd_ratio):
         nonlocal states
@@ -255,7 +364,7 @@ def excludes_class(c, residue, period, *, cutoff=CUTOFF, lower=LOWER,
         excluded = visit(2, capacities, ratio)
         return excluded, states
     finally:
-        for helper in (roots_for, seed_candidate, path_bound, could_be_prime):
+        for helper in (roots_for, constrained_path, seed_candidate, actual_seed, path_bound, could_be_prime):
             helper.cache_clear()
 
 
