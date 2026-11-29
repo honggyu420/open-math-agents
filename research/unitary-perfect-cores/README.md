@@ -7,6 +7,7 @@ Write $n=2^a c\prod_{p\in S}p$. Here $S$ is the set of odd primes of exponent on
 $$ (2^a+1)C\prod_{p\in S}(p+1)=2^{a+1}c\prod_{p\in S}p. $$
 
 * With exactly four simple odd primes, their set is $\{3,5,7,13\}$. If all remaining odd exponents are even, or if $a\equiv2\pmod4$, the only solution is 87,360. These statements allow arbitrarily many repeated primes and arbitrarily large exponents. [Four-prime support](four_support.md) · [Consequences](four_consequences.md).
+* A Mersenne prime at the start of a simple supplier path can be at most 7 if at most three simple primes lie off that path. In particular the assigned exponent is at most three whenever there are at most five simple primes. [Supplier-path theorem](supplier_chain.md).
 * Of the 548 odd powerful integers $c\le10^6$ with at least two distinct prime divisors, 530 admit no completion for any $a$ or $S$. The least unresolved $c$ is $3025=5^2\cdot11^2$. [Full sieve output](results.txt) · [Exact implementation](certify_cores.py).
 * The first such core, $225=3^2\cdot5^2$, also has a separate proof with an independent enumeration. [Proof](proof_225.md) · [Independent verifier](check_225.py).
 * Congruence conditions exclude infinite families of cores without imposing any size bound, including cores of the form $13^{4j+2}d$ when every prime in $d$ is 1 modulo 3 and $d$ is powerful and coprime to 13. [Congruence argument](analytic.md).
@@ -33,6 +34,9 @@ python3 check_225.py 300 6
 python3 four_support.py
 python3 four_even_core.py
 python3 four_simple.py
+python3 supplier_chain.py
+python3 four_mod4.py
+python3 four_small_a.py 8 12 16 20
 ```
 
 Graham classified the squarefree odd-part case. Wall records the earlier classification for binary exponent at most ten, and studies seven and eight odd components. Those results concern the total support or a squarefree odd part. The hypotheses here concern the primes of exponent one while allowing unbounded repeated support. The arguments above do not establish priority over all prior literature. [Graham (1989)](https://www.fq.math.ca/Scanned/27-4/graham.pdf) · [Wall (1988)](https://www.fq.math.ca/Scanned/26-4/wall.pdf) · [Subbarao and Warren (1966)](https://doi.org/10.4153/CMB-1966-018-4).

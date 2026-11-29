@@ -28,3 +28,11 @@ Apply this calculation first with the exact component $31^2$ disallowed. For $a\
 The proof uses only integer upper rounding. The program [four_simple.py](four_simple.py) gives all cutoffs, the numerical certificates, and the tail estimate. At $a=10$ the binary factor is divisible by 25. At $a=14$ the 2-adic valuation permits at most eight repeated odd primes, so use the eight largest allowed factors. At $a=18$ the binary factor consumes both 5 and 13. The program checks the latter two strict bounds.
 
 Combining these results, any further unitary perfect number with four simple odd primes has $4\mid a$, has precisely the simple primes $3,5,7,13$, and has at least one odd exponent of size three or more in its repeated part. The case with those three properties remains open here.
+
+## The first compulsory repeated factors
+
+In the unresolved class the exponent $a$ is a multiple of four at least 24. The exact power of 11 dividing the odd part is $11^2$, so its shift forces 61 into the core. In addition, at least one of $17^2$ and $19^2$ is an exact component, forcing 29 or 181 respectively.
+
+Here is an elementary bound for $11^2$. If $11^2$ is absent, either 11 is absent or its exponent is at least four: exponent three would use the unavailable 3. At most one other shift may use 5. Outside that exception, every prime congruent to 2 or 3 modulo 5 has exponent at least three. Multiplying those upper bounds through 2001, with one exceptional factor at most $1+1/17^2$ and the usual tail bound, gives $C/c<1.01166$. At $a=8$ the required lower bound is already $260/257$. A second product with both candidate squares removed gives $C/c<1.015244$ when $17^2$ and $19^2$ are absent, below the required value for $a$ at least 12. [Exact inequalities](four_mod4.py).
+
+The finite cases 8, 12, 16 and 20 can also be checked starting from the known factors of the binary seed. Each additional repeated prime consumes at least one unit of the remaining binary valuation. With $b$ units left and ratio $r>1$ still needed, the smallest unused component is at most $br/(r-1)$. Otherwise the product of the at most $b$ remaining factors is less than $r$, using the geometric series in their reciprocal sum. The verifier exhausts all four inputs and explicitly reports any unresolved leaves. [Fixed-exponent verifier](four_small_a.py).
