@@ -78,31 +78,38 @@ struct Cnf {
 struct Search {
     int n; Word M;
     vector<int8_t> values;
-    vector<int> ids;
+    vector<int> ranks;
+    vector<uint64_t> free_mask;
+    int id(Word w) const {
+        if(values[w])return 0;
+        int bit=w&63;return 1+ranks[w>>6]+std::popcount(free_mask[w>>6]&((uint64_t(1)<<bit)-1));
+    }
     vector<Word> vertices;
     vector<Orbit> orbits;
     vector<vector<Word>> pattern;
-    Search(int order, double threshold):n(order),M(1u<<order),values(M),ids(M),pattern(n+2) {
+    Search(int order, double threshold, bool allowConstants):n(order),M(1u<<order),values(M),pattern(n+2) {
         if(n<2 || n>26 || n%2) throw std::runtime_error("choose an even order from 2 to 26");
-        vector<double> scores(M), re(threshold<0?M:0); Word end=1;
-        for(int j=1;j<=n;j++) {
-            double weight=std::sin(j*std::acos(-1.)*(1.-1./(n+1)));
-            for(Word k=end;k--;) {
-                if(threshold<0){ double r=re[k];re[2*k]=r;re[2*k+1]=r+std::cos(j*std::acos(-1.)*(1.-1./(n+1))); }
-                double value=scores[k];
-                scores[2*k]=value;scores[2*k+1]=value+weight;
+        int low=n/2, high=n-low;
+        vector<double> real_lo(1u<<low),real_hi(1u<<high),im_lo(1u<<low),im_hi(1u<<high);
+        auto fill=[&](vector<double>& re,vector<double>& im,int drop){
+            for(unsigned x=1;x<re.size();x++){
+                int j=n-drop-std::countr_zero(x);auto y=x&(x-1);
+                double angle=j*std::acos(-1.)*(1.-1./(n+1));
+                re[x]=re[y]+std::cos(angle);im[x]=im[y]+std::sin(angle);
             }
-            end*=2;
-        }
+        };
+        fill(real_lo,im_lo,0);fill(real_hi,im_hi,low);
         for(Word i=0;i<M;i++){
-            double t=threshold;
-            if(t<0) {
-                double radius=std::hypot(std::max(std::abs(re[i]),std::abs(re[i]+1.)),scores[i]);
+            unsigned a=i>>low,b=i&((1u<<low)-1);
+            double score=im_lo[b]+im_hi[a], t=threshold;
+            if(t<0){
+                double real=real_lo[b]+real_hi[a];
+                double radius=std::hypot(std::max(std::abs(real),std::abs(real+1.)),score);
                 t=radius*std::sin(-threshold*std::acos(-1.)/(n+1))+1e-7;
             }
-            values[i]=(scores[i]>t)-(scores[i]<-t);
+            values[i]=(score>t)-(score< -t);
         }
-        values[0]=values[M-1]=1;
+        values[0]=values[M-1]=allowConstants ? 1 : -1;
         for(int d=3;d<=n+1;d+=2) {
             Word p=0;
             for(int i=1;i<d;i+=2)p|=1u<<i;
@@ -167,7 +174,7 @@ struct Search {
         for(int i=0;i<d;i++){int k=(start+i)%d;if(domain&(1u<<k))seq.push_back(pattern[d][k]);}
         vector<int> th(seq.size());
         for(int i=0;i<d;i++){
-            int x=ids[vertices[o.start+i]];
+            int x=id(vertices[o.start+i]);
             if(x==0 || x==std::abs(guard))continue;
             Word bit=1u<<i;
             unsigned j=1;
@@ -190,7 +197,12 @@ struct Search {
     }
     void emit(const char *outfile, const char *mapfile){
         int vars=0;
-        for(Word i=0;i<M;i++)if(!values[i])ids[i]=++vars;
+        ranks.resize((M+63)/64);
+        free_mask.resize(ranks.size());
+        for(Word i=0;i<M;i++){
+            if(i%64==0)ranks[i>>6]=vars;
+            if(!values[i]){free_mask[i>>6]|=uint64_t(1)<<(i%64);++vars;}
+        }
         Cnf cnf(vars);int anchored=0,free=0, compact=0;
         for(int pass=0;pass<2;pass++){
         anchored=free=0;
@@ -200,7 +212,7 @@ struct Search {
             if(pinned){half(cnf,o,o.possible,0);++anchored;continue;}
             Word yes=0;
             for(unsigned i=0;i<o.len;i++)if(pattern[o.len][i]&1)yes|=1u<<i;
-            int guard=ids[vertices[o.start]];
+            int guard=id(vertices[o.start]);
             half(cnf,o,yes&o.possible,guard);half(cnf,o,~yes&o.possible,-guard);
             ++free;
         }
@@ -214,7 +226,16 @@ struct Search {
     }
 };
 int main(int argc,char**argv){
-    if(argc!=5){std::cerr<<"order cutoff output.cnf map.bin\n";return 1;}
-    Search s(std::atoi(argv[1]),std::atof(argv[2]));
+    if(argc!=5 && argc!=6){std::cerr<<"order cutoff output.cnf map.bin [--loops-retained]\n";return 1;}
+    if (argc == 6 && std::string(argv[5]) != "--loops-retained") {
+        std::cerr << "Unknown loop convention\n";
+        return 1;
+    }
+    const int order = std::atoi(argv[1]);
+    if (order < 2 || order > 26 || order % 2) {
+        std::cerr << "Choose an even order from 2 through 26\n";
+        return 1;
+    }
+    Search s(order, std::atof(argv[2]), argc == 5);
     s.propagate();s.emit(argv[3],argv[4]);
 }

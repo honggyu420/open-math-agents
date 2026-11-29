@@ -13,7 +13,7 @@ def cycles(n, parity=0):
         while v not in seen:
             orbit.append(v)
             seen.add(v)
-            v = (2*v) % limit + ((v.bit_count() % 2) ^ parity)
+            v = (2*v) % limit + ((bin(v).count('1') % 2) ^ parity)
         assert v == start and len(orbit) % 2 == 1
         yield orbit
 

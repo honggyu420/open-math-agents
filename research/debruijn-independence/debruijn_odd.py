@@ -33,7 +33,7 @@ def sine_weights(n, q):
     lo, hi = Fraction(-2), Fraction(-2) + Fraction(16, n * n)
     while (hi - lo) * scale * 4**n >= 1:
         mid = (lo + hi) / 2
-        direction = chebyshev_value_sign(n - 1, mid)
+        direction = (-1)**(n - 1) * chebyshev_value_sign(n - 1, mid)
         if direction > 0:
             lo = mid
         elif direction < 0:

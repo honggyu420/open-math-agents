@@ -2,19 +2,24 @@
 
 A vertex is a binary word of length n. Two distinct words are adjacent when deleting the first bit of one and appending a bit produces the other. The problem is to select as many mutually nonadjacent words as possible. The simple-graph convention permits the two constant words.
 
-| Order n | Vertices in the graph | Maximum independent set | Packed certificate |
-| ---: | ---: | ---: | --- |
-| 14 | 16,384 | 7,645 | [binary-14.bits](certificates/binary-14.bits) |
-| 16 | 65,536 | 30,841 | [binary-16.bits](certificates/binary-16.bits) |
-| 18 | 262,144 | 124,174 | [binary-18.bits](certificates/binary-18.bits) |
-| 20 | 1,048,576 | 499,319 | [binary-20.bits](certificates/binary-20.bits) |
-| 22 | 4,194,304 | 2,005,972 | [binary-22.bits](certificates/binary-22.bits) |
+| Order | Binary words | Simple-graph maximum | Maximum with both loops retained |
+| ---: | ---: | ---: | ---: |
+| 14 | 16,384 | [7,645](certificates/binary-14.bits) | [7,644](certificates/looped-14.bits) |
+| 16 | 65,536 | [30,841](certificates/binary-16.bits) | [30,840](certificates/looped-16.bits) |
+| 18 | 262,144 | [124,174](certificates/binary-18.bits) | [124,173](certificates/looped-18.bits) |
+| 20 | 1,048,576 | [499,319](certificates/binary-20.bits) | [499,318](certificates/looped-20.bits.gz) |
+| 22 | 4,194,304 | [2,005,972](certificates/binary-22.bits) | [2,005,971](certificates/looped-22.bits.gz) |
+| 24 | 16,777,216 | [8,053,063](certificates/binary-24.bits.gz) | [8,053,062](certificates/looped-24.bits.gz) |
+| 26 | 67,108,864 | [32,311,666](certificates/binary-26.bits.gz) | — |
 
-Each bitmap selects a concrete set attaining the upper bound. The [verifier](verification/even_certificates.py) counts its members and tests both successors of every selected word with exact integer arithmetic. Checking a certificate needs only Python 3.9 or later. The [Lean proof for order 14](verification/DeBruijn14.lean) verifies the lower and upper bounds against the exact definition used by the formalization project.
+Each number links to an explicit set of that size. The [verifier](verification/even_certificates.py) counts its members, tests both successors of every selected word, and compares the answer with the upper bound below. Python 3.9 or later can check the whole table using only its standard library.
 
 ```sh
-python3 verification/even_certificates.py 22 certificates/binary-22.bits
+python3 verification/even_certificates.py 26 certificates/binary-26.bits.gz
+python3 verification/even_certificates.py 24 certificates/looped-24.bits.gz --loops-retained
 ```
+
+[Lean proof for order 14](verification/DeBruijn14.lean) · [Lean verification of the two order-16 bounds and replay instructions](verification/README.md)
 
 ## Why the upper bound certifies optimality
 
@@ -30,11 +35,21 @@ Burnside's formula computes N(m) as the sum of 2 raised to gcd(i,m), for i from 
 
 The [basic SAT encoding](verification/even_search.py) uses these two partitions. At larger orders the [guided encoding](verification/even_guided.cpp) restricts candidate alternating patterns using a sine score and propagates forced choices. Search guidance affects discovery time only. The exact verifier does not use the search, trigonometry or a SAT solver.
 
+[Search method and reproduction commands](search-method.md)
+
+## Constant words and the sampling problem
+
+Write U = 2ⁿ⁻¹ − N(n+1)/4. Prescribing both constants gives optimum U+1 at each listed simple-graph order. Prescribing either one alone gives U. The partition with the missing constant as its singleton gives that upper bound, and deleting the other constant from a simple-graph witness attains it. When both constants are forbidden, U remains an upper bound. The last column supplies separate witnesses attaining it.
+
+For binary window-two sampling with word parameter k = n−2, a choice at each (n−1)-word is a two-coloring. An n-word is free when its prefix has color 1 and its suffix has color 0. The free words are independent with loops retained. Conversely, any such independent set can prescribe these colors without conflict, because a context cannot be both the end and the beginning of selected arrows. Thus the minimum number of charged words is 2ⁿ minus the loop-retained maximum. At k = 12 the exact cost is 16,384 − 7,644 = **8,740**. Kille and colleagues' August 2024 solver log ended at 8,763 after twelve hours. [Their run log](https://github.com/treangenlab/sampling-scheme-analysis/blob/main/fwd/logs/w2-k12-s2.log) · [Sampling and cuts, §3.4](https://curiouscoding.nl/posts/optimal-sampling/)
+
 ## What remains open
 
 Pontus von Brömssen conjectured that this upper bound is attained at every even order. The certificates establish the orders listed above. A [Lean-verified reduction](https://github.com/lefttosolve2/open-math-agents/pull/62722) gives a different way to approach all even orders through maximum independent sets at odd orders.
 
-Under Lempel's difference map, successive XORs of an (n+1)-word give an n-word with exactly two complementary lifts. Only the all-one fiber can contain distinct adjacent lifts. Thus any size-s independent set downstairs lifts to an independent set of size at least 2s−1 upstairs. Conversely, if an odd-order maximum set contains exactly one alternating word and is closed under complement on all other words, its projection is independent. At most one endpoint of a projected edge can be the exceptional word, so a potential edge can be lifted while prescribing its endpoint in that fiber. The projection has size one half of the original size plus one half. Finding such a symmetric maximizer at every odd order n+1 would settle the even conjecture. [Lempel's original homomorphism](https://doi.org/10.1109/T-C.1970.222859)
+Under Lempel's difference map, successive XORs of an (n+1)-word give an n-word with exactly two complementary lifts. Only the all-one fiber can contain distinct adjacent lifts. Thus any size-s independent set downstairs lifts to an independent set of size at least 2s−1 upstairs. Conversely, if an odd-order maximum set contains exactly one alternating word and is closed under complement on all other words, its projection is independent. At most one endpoint of a projected edge can be the exceptional word, so a potential edge can be lifted while prescribing its endpoint in that fiber. The projection has size one half of the original size plus one half. Constructing such a maximizer at each odd order n+1 would settle the even conjecture. [Lempel's original homomorphism](https://doi.org/10.1109/T-C.1970.222859)
+
+An [explicit construction at every even order](even-lower.md) gives at least 2ⁿ⁻¹(1−1/n) independent words with both loops retained. Its size is computed exactly by a count of polynomials vanishing at a primitive 2n-th root.
 
 ## Prior work
 
