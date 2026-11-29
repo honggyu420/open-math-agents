@@ -31,10 +31,12 @@ Modify the original three-one placement on the following demanded gaps $(a,b,c)$
 | --- | --- |
 | $a$ even and $b=1$ | $2$ |
 | $a,b,c$ odd, $a=b$, and $1<c<a$ | $a-c+1$ |
-| $a,b$ odd, $c=1$, and $a>b>1$ | $b$ |
+| $a,b$ odd, $c=1$, and $a>b>1$ | $\max(3,a-4)$ |
 
 Keep the other cases of the five-layer construction. The fourth-layer balance identity remains exactly one for every even order $n\ge6$. Z3 and cvc5 each found the [unbounded counterexample query](certify_gap_rule.py) unsatisfiable. The [set construction](check_five_boundary.py) accepts the flag `--cover-triples`; the resulting sets still attain both five-layer maxima.
 
 The new rule selects **every** feasible $U_L$: the relevant gap has $a=n+1-L\ge6$, the tail color is zero, and the new head crosses no insertion on its first step. It also selects the reverse of every $U_L$. The reversed word has ones at $(1,L,L+1)$. Its suffix context has consecutive ones at $L-1,L$, of color $1+(L-1)=1$ modulo two. Its prefix has three ones on the run $(n+1-L,L-1,1)$, whose first two gaps are even. This gap has no demand. The starting two-one color is zero because the distance between its ones is even and its first position is odd. The travel is $n-1-L$, which is even. The prefix color is consequently zero as required.
 
-At order ten, the revised memberships through weight three can extend to the **full** maximum of 466. The [128-byte witness](../certificates/binary-10-projection.bits) agrees on every word of weights zero through three and passes the unrestricted [integer checker](../verification/even_certificates.py). This verifies the extension in the first order at which the old choices were incompatible. A construction of the full set at arbitrary even order remains open.
+At orders ten and twelve, the revised choices through weight three extend to full sharp simple sets. The [order-ten witness](../certificates/binary-10-projection.bits) has 466 members and the [order-twelve witness](../certificates/binary-12-projection.bits) has 1,891. Both agree on every word of weights zero through three with this single construction. The unrestricted [integer checker](../verification/even_certificates.py) verifies their counts and every shift.
+
+At order fourteen the same choice of weight-three words cannot extend to a full sharp set. In the fifteen-position circle `111111110000100`, erase subsets of its nine ones and list every legal alternating pattern on each resulting necklace. Starting with the prescribed weight-three memberships and propagating only unanimous bits leaves the nine-one circle with no admissible pattern. The [standalone verifier](check_order14_projection.py) computes the contradiction without a SAT solver. Thus further changes at weight three are already necessary at order fourteen.

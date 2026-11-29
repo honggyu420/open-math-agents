@@ -24,7 +24,7 @@ def split_three(a, b, c, cover_triples=False):
         else:
             q = 2
     elif cover_triples and c == 1 and a > b > 1 and b % 2:
-        q = b
+        q = max(3, a - 4)
     elif c == 1:
         q = a - 2
     elif cover_triples and a == b and 1 < c < a and c % 2:
@@ -129,13 +129,14 @@ def check(n, cover_triples=False):
             u = (3 << (gap-1)) | 1
             its_reverse = int(format(u, f"0{n}b")[::-1], 2)
             assert u in simple and its_reverse in simple
-        if n == 10:
+        if n in (10, 12):
             from pathlib import Path
-            certificate = Path(__file__).resolve().parents[1] / "certificates/binary-10-projection.bits"
+            certificate = Path(__file__).resolve().parents[1] / f"certificates/binary-{n}-projection.bits"
             data = certificate.read_bytes()
-            assert len(data) == 128
+            assert len(data) == 1 << (n-3)
             full = {x for x in range(1 << n) if (data[x//8] >> (x%8)) & 1}
-            assert len(full) == 466 and shifts_are_independent(n, full, False)
+            assert len(full) == {10: 466, 12: 1891}[n]
+            assert shifts_are_independent(n, full, False)
             assert {x for x in full if bin(x).count("1") <= 3} == {
                 x for x in simple if bin(x).count("1") <= 3}
     return len(simple), len(looped)

@@ -39,7 +39,7 @@ def refined_placement(a, b, c, cover_triples=False):
     even_a = If(odd(b), odd_b, even_b)
     odd_a = If(c == 1, a - 2, If(a == b, a - c - 1, If(a < b, a - c + 1, b + 1)))
     if cover_triples:
-        odd_a = If(And(c == 1, a > b, b > 1, odd(b)), b,
+        odd_a = If(And(c == 1, a > b, b > 1, odd(b)), If(a - 4 > 3, a - 4, 3),
                    If(And(a == b, c > 1, c < a, odd(c)), a - c + 1, odd_a))
     raw = If(odd(a), odd_a, even_a)
     return If(raw < 1, 1, If(raw > a - 1, a - 1, raw))
