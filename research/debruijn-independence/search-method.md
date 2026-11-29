@@ -20,4 +20,6 @@ python3 even_certificates.py 24 binary-24.bits
 
 For the graph with both loops retained, pass `--loops-retained` to the generator after the map filename, and pass the same flag to the verifier. At order 26 the simple-graph encoding contained 2,086,997 variables and 6,397,640 clauses after compression.
 
+The [large-order generator](investigation/guided_large.cpp) was used for orders 28 and 30. At order 30 it produced 33,896,679 variables and 111,174,296 clauses. Four passes assigning pure literals reduced the instance to 8,132,561 variables and 49,693,182 clauses. CaDiCaL found a model of the reduced instance. Lifting the fixed literals gave the simple witness; toggling the 31 high-ones chain words gave the loop-retained witness. Both bitmaps can be verified directly using the commands above with order 30 and the corresponding certificate.
+
 The packed bitmap uses one bit per word in ascending ordinary binary word order, least-significant bit first within each byte. Different valid SAT models may yield different bitmaps with the same maximum cardinality.

@@ -12,6 +12,7 @@ A vertex is a binary word of length n. Two distinct words are adjacent when dele
 | 24 | 16,777,216 | [8,053,063](certificates/binary-24.bits.gz) | [8,053,062](certificates/looped-24.bits.gz) |
 | 26 | 67,108,864 | [32,311,666](certificates/binary-26.bits.gz) | [32,311,665](certificates/looped-26.bits.gz) |
 | 28 | 268,435,456 | [129,589,531](certificates/binary-28.bits.gz) | [129,589,530](certificates/looped-28.bits.gz) |
+| 30 | 1,073,741,824 | [519,552,496](certificates/binary-30.bits.gz) | [519,552,495](certificates/looped-30.bits.gz) |
 
 Each number links to an explicit set of that size. The [verifier](verification/even_certificates.py) counts its members, tests both successors of every selected word, and compares the answer with the upper bound below. Python 3.9 or later can check the whole table using only its standard library.
 
@@ -23,6 +24,8 @@ python3 verification/even_certificates.py 24 certificates/looped-24.bits.gz --lo
 [Lean proof for order 14](verification/DeBruijn14.lean) · [Lean verification of the two order-16 bounds](verification/README.md) · [Lean proof and replay instructions for order 18](verification/order18/README.md)
 
 The order-28 simple witness has SHA-256 `56f26529bdd6550c4166a8e467621e216788b504c13362956bc152e5c4b9aacf` before compression. Toggling the 29 words $1^t0^{28-t}$ gives the loop-retained witness, whose uncompressed SHA-256 is `d93add09aab8d8da8ceda554b0a91eeeaed3685207c8e4d8f663b5294c1424c1`. Two integer verifiers checked cardinality and every shift. [C++ checker](investigation/verify_packed.cpp) · [Memory-reduced search](investigation/guided_large.cpp)
+
+At order 30 the simple witness has uncompressed SHA-256 `f9c48dab52fd176021028d127140fd6e7d75f6b109ed5d784a4214cb15a0f307`. Toggling the 31 words $1^t0^{30-t}$ gives the loop-retained witness with SHA-256 `2f1ddb27367521a7a339580990af2f2a2df61acbb023eb5e8386dcabdd74b197`. The integer checker counted 519,552,496 selected words in the first witness and 519,552,495 in the second, and tested both outgoing shifts of every selected word. There are 69,273,668 binary necklaces of length 31.
 
 ## Why the upper bound certifies optimality
 
@@ -42,7 +45,7 @@ The [basic SAT encoding](verification/even_search.py) uses these two partitions.
 
 ## Constant words and the sampling problem
 
-Write U = 2ⁿ⁻¹ − N(n+1)/4. Prescribing both constants gives optimum U+1 at each listed simple-graph order. Prescribing either one alone gives U. The partition with the missing constant as its singleton gives that upper bound, and deleting the other constant from a simple-graph witness attains it. When both constants are forbidden, U remains an upper bound. The last column supplies witnesses attaining it. At all eight orders the minimum number of membership changes between the two sorts of optima is exactly n+1. A count in each weight layer gives the lower bound, and toggling an explicit list of words attains it. [Proof and conversion program](loop-transfer.md)
+Write U = 2ⁿ⁻¹ − N(n+1)/4. Prescribing both constants gives optimum U+1 at each listed simple-graph order. Prescribing either one alone gives U. The partition with the missing constant as its singleton gives that upper bound, and deleting the other constant from a simple-graph witness attains it. When both constants are forbidden, U remains an upper bound. The last column supplies witnesses attaining it. At all nine orders the minimum number of membership changes between the two sorts of optima is exactly n+1. A count in each weight layer gives the lower bound, and toggling an explicit list of words attains it. [Proof and conversion program](loop-transfer.md)
 
 For binary window-two sampling with word parameter k = n−2, a choice at each (n−1)-word is a two-coloring. An n-word is free when its prefix has color 1 and its suffix has color 0. The free words are independent with loops retained. Conversely, any such independent set can prescribe these colors without conflict, because a context cannot be both the end and the beginning of selected arrows. Thus the minimum number of charged words is 2ⁿ minus the loop-retained maximum. At k = 12 the exact cost is 16,384 − 7,644 = **8,740**. Kille and colleagues' August 2024 solver log ended at 8,763 after twelve hours. [Their run log](https://github.com/treangenlab/sampling-scheme-analysis/blob/main/fwd/logs/w2-k12-s2.log) · [Sampling and cuts, §3.4](https://curiouscoding.nl/posts/optimal-sampling/)
 

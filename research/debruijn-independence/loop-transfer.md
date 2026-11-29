@@ -1,6 +1,6 @@
 # The fewest word changes between the two optima
 
-For every even n from 14 through 26, the smallest possible symmetric difference between a maximum simple-graph independent set and a maximum independent set with both loops retained is exactly n+1. The lower bound holds at every even order where both necklace upper bounds are attained.
+For every even n from 14 through 30, the smallest possible symmetric difference between a maximum simple-graph independent set and a maximum independent set with both loops retained is exactly n+1. The lower bound holds at every even order where both necklace upper bounds are attained.
 
 ## Lower bound
 
@@ -16,7 +16,7 @@ A simple-graph set attaining its bound contains the all-zero word, while a loop-
 
 ## Matching construction
 
-Take the linked simple-graph certificate at the desired order. Toggle membership of each word 1ᵗ0ⁿ⁻ᵗ for t from 0 through n. At order 16, instead use the reversed words 0ⁿ⁻ᵗ1ᵗ. The constant words leave the set. At odd t a word enters, and at even t a word leaves, for a net decrease of one. Exhaustive checks establish independence and attainment of the loop-retained bound for all seven orders. This gives pairs of optima exactly n+1 words apart. The separate loop-retained bitmaps in the table may encode other optimal sets.
+Take the linked simple-graph certificate at the desired order. Toggle membership of each word 1ᵗ0ⁿ⁻ᵗ for t from 0 through n. At order 16, instead use the reversed words 0ⁿ⁻ᵗ1ᵗ. The constant words leave the set. At odd t a word enters, and at even t a word leaves, for a net decrease of one. Exhaustive checks establish independence and attainment of the loop-retained bound for all nine orders. This gives pairs of optima exactly n+1 words apart. The separate loop-retained bitmaps in the table may encode other optimal sets.
 
 ```sh
 python3 verification/loop_transfer.py 26 certificates/binary-26.bits.gz
