@@ -1,0 +1,30 @@
+# Pair rigidity in every rotation-equivariant descent selector
+
+Let \(m\ge11\) be odd and coprime to three. A rotation-equivariant descent selector compatible through three marks has exactly **eight** possible systems of pair choices. Reflection reverses all pair choices. After choosing the direction of the circle, for the pair whose clockwise odd gap is \(d\le m-6\), the endpoint at the start of that gap wins exactly when \(d<m/3\). The two remaining pair orientations, for \(d=m-4,m-2\), are genuinely free at every higher layer. Thus every putative full selector can use the same pair rule. This characterizes the pair choices within the [descent-selector formulation](descent-selector.md).
+
+## Why the cut is forced
+
+An admissible pair bounds exactly one odd arc. Color its length by whether the initial or final endpoint wins. On a triple whose three clockwise gaps are odd, deleting the other endpoint would make a candidate fail if the other remaining mark beat it in the pair: the observer sees the two possible survivors at opposite distance parities. Therefore the pair tournament must have a source. The three cyclic edges are all oriented in one direction exactly when the three gap lengths have the same color.
+
+Write \(d=2p+1\) and \(T=(m-3)/2\). For the nonexceptional pairs the coloring is now one of \(1,\ldots,T-2\), with no monochromatic triple of positive integers \(a+b+c=T\), repetitions allowed. Any such triple is physically realizable by its three odd arc lengths. In particular \(3\mid m\) would make this impossible for \(m\ge9\), by taking all three equal.
+
+Set \(L=\lfloor(T-1)/2\rfloor\). Suppose \(a,b\in[1,L]\) have the same parity and the same color. Unless \(a=b\), each color must be opposite to the color at \(T-a-b\), and applying the repeated pair \((a+b)/2,(a+b)/2\) gives the same conclusion for their midpoint. Thus both color classes in \([1,L]\) are closed under integral midpoints.
+
+A binary interval with this property is monotone, with one possible exception: its two endpoints are singleton runs of the same color enclosing one even-length opposite run. Indeed, any internal run of odd length has its center midway between its two oppositely colored neighbors. For an internal run of even length, if either neighboring run has at least two elements, extend to its second element and the opposite immediate neighbor; their midpoint is inside the internal run. Thus an internal run must have even length and both neighboring runs must be singletons, which also prevents a second internal run.
+
+For \(T\ge12\) one has \(6\le T\le3(L-1)\). In the exceptional configuration the interval \([2,L-1]\) is monochromatic and contains three elements summing to \(T\), a contradiction. A constant interval is ruled out by the same argument. Normalize the monotone coloring to start with color zero. If its last zero is \(c\), the sums of three zeros cover \([3,3c]\) and the sums of three ones within \([1,L]\) cover \([3(c+1),3L]\). Avoiding \(T\) forces \(c=\lfloor T/3\rfloor\). For every \(p>L\) in the domain, \(2\le T-p\le2c\), so \(T-p\) splits into two positive zeros and \(p\) must be one. Conversely the resulting cut avoids monochromatic triples because \(3\nmid T\). For the finitely many smaller \(T=4,5,7,8,10,11\), direct enumeration of at most nine bits gives the same zero-prefix lengths \(1,1,2,2,3,3\), respectively. This proves the asserted cut in the original units.
+
+## Which triples can vary
+
+A three-odd-gap triple has a unique leader, its pairwise source. In the normalized direction, if its sites in cyclic order are \(x_i\), \(i=0,1,2\), unwrapped in increasing order, the source maximizes \(3x_i-im\). Consecutive score differences are precisely \(3d_i-m\), including the closing cyclic difference. All comparisons are strict.
+
+For a triple with one odd gap, unwrap immediately after that gap to get \(x<y<z\) with even internal spacings. Each endpoint sees both other marks on the same parity side. The middle mark can always win, and for either endpoint to win it must win the pair \(\{x,z\}\) seen after deleting \(y\). Thus exactly two choices are possible. Such a rotation orbit is specified by two ordered positive integers \(a,b\) with \(a+b\le T\), the half-lengths of the two even gaps. This gives \(\binom T2\) orbits. All three-mark decisions are independent once the pairs are fixed. The exact number of rotation-equivariant selectors through three nonempty marks is consequently
+\[
+8\,2^{\binom{(m-3)/2}{2}}.
+\]
+
+The unconstrained choices at the last two pair lengths can be normalized even inside an existing selector on every mask. Flipping the endpoints of an even gap of length two changes their forecast only for an insertion strictly inside that arc; none is admissible. For length four, only the midpoint can be inserted there. Change the equally spaced triple \(x,x+2,x+4\) to choose its middle mark. Its two endpoint deletion checks hold for both orientations of every involved pair. These three equally spaced marks all give identical forecasts from any admissible exterior insertion, so this reset has no effect at cardinality four or above. Reflection exchanges the two core colorings, since distances to distinct marks change to complementary parities.
+
+There is no additional obstruction to any of the three-mark choices from larger masks with one odd gap alone. In such a mask of size at least four, unwrap after its odd gap and look up the pair winner on its two extreme marks. Select the *second* mark from that winning end. At a deleted endpoint all survivors are on one parity side. At any internal deletion other than the selected mark, the extreme pair survives, and the lower leader is among the first two marks from the same winning end, on the correct side of the deleted site. This argument works with every one-odd-gap triple choice in the classification. Four-mark masks with three odd gaps can constrain those triple choices.
+
+Run `python3 investigation/check_pair_rigidity.py` to enumerate the sum constraints and compare every predicted triple domain directly with its deletion equations at all odd circumferences from 11 through 101.

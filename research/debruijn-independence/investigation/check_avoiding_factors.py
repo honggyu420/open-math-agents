@@ -7,7 +7,7 @@ from random import Random
 from check_necklace_holes import partitions
 
 
-def flow_value(parts, ids, forbidden, left, right):
+def flow_value(parts, ids, forbidden, left, right, return_labels=False):
     size = len(ids[0])
     offset = len(parts[0])
     source = offset + len(parts[1])
@@ -22,9 +22,12 @@ def flow_value(parts, ids, forbidden, left, right):
         add(source, i, cap)
     for j, cap in enumerate(right):
         add(offset + j, sink, cap)
+    labels = {} if return_labels else None
     for w in range(size):
         if w not in forbidden:
             add(ids[0][w], offset + ids[1][w], 1)
+            if return_labels:
+                labels[w] = graph[ids[0][w]][-1]
     total = 0
     while True:
         level = [-1] * len(graph)
@@ -37,6 +40,8 @@ def flow_value(parts, ids, forbidden, left, right):
                     level[v] = level[u] + 1
                     queue.append(v)
         if level[sink] < 0:
+            if return_labels:
+                return {w for w, edge in labels.items() if not edge[2]}
             return total
         cursor = [0] * len(graph)
 

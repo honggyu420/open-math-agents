@@ -31,3 +31,15 @@ The polygon's area is $2n\tan(\pi/(2n))=\pi+\pi^3/(12n^2)+O(n^{-4})$. The polyno
 $$\Pr\{Z\in B_n\setminus\{|z|<1\}\}=(1+o(1))\frac{|B_n|-\pi}{\pi n}.$$
 
 For detail, the annulus between the polygon and the disk has perimeter at most their combined perimeters, uniformly bounded. At smoothing radius $n^{-5}$ its inner and outer approximants have area error $O(n^{-5})$, by the strip bounds for the two convex boundary curves. Their areas are asymptotic to the original $\Theta(n^{-2})$ area. Use a compactly supported smooth mollifier at this radius and split the Fourier inversion integral at $|t|=1/2$ and $n^7$. The low-frequency contribution is asymptotic to area divided by $\pi n$, uniformly since the region has bounded radius. The intermediate-frequency bound beats every polynomial, and the high-frequency mollifier tail is also negligible. Dividing the extra word count by $2n$ proves the stated gain.
+
+## Finite counts
+
+The [integer meet-in-the-middle counter](count_translated_polygons.py) uses a bounding-box tree to count both central regions. The two cuts agree through $n=24$. At the next orders their sizes are as follows.
+
+| $n$ | Disk cut | Polygon cut |
+|---:|---:|---:|
+| 26 | 32,310,716 | 32,310,756 |
+| 28 | 129,586,492 | 129,586,642 |
+| 30 | 519,542,612 | 519,543,065 |
+| 32 | 2,082,377,317 | 2,082,378,932 |
+| 34 | 8,344,404,228 | 8,344,409,067 |
