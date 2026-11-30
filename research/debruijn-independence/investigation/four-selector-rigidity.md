@@ -41,3 +41,22 @@ For an \(A_{e,w}\) to be forced to zero directly, its odd gap must satisfy \(3\l
 No other switch is forced. A direct zero has \(s(A)=D-K<K\), while the scalar of every \(B\) in an implication exceeds \(K\). A forced zero therefore has no incoming edges. Both the empty set of active switches and the set of all switches except the direct zeros satisfy every implication. They give the two possible values of each remaining switch in two simultaneous selectors. This proves the exact count and the limiting ratio. The two tail pair orientations do not enter the constraints, since the odd gaps of a four-mask with three odd gaps are all at most \(m-8\).
 
 Run `python3 investigation/check_four_rigidity.py` to compare the implication table against all four actual deletion tests for every four-mask with three odd gaps and for both switches at all odd circumferences coprime to three from 11 through 85. The same checker audits the scalar ordering, the absence of incoming edges at direct zeros, and the exact count.
+
+## Counting all triple systems that extend through four
+
+Let \(m=6t+1\) or \(6t-1\), and put \(J=t-1\) or \(t-2\), respectively. Set \(N=\binom{(m-3)/2}{2}\). For fixed normalized pair choices, the number of distinct triple systems admitting a simultaneous four-layer extension is
+\[
+\boxed{\displaystyle
+2^{N-F(m)-J(J+t-1)}\prod_{a=1}^{J}\left(2^{t-1}+2a-1\right)}.
+\]
+This counts choices *at triples*. A single counted system can have several different four-layer completions. The binary logarithm of the count is \(m^2/24+O(m)\); the unrestricted through-three choice count for the same fixed pairs has binary logarithm \(m^2/8+O(m)\).
+
+To see the structure of the implications, discard the forced zero variables and all edges incident to them. A remaining \(A\) that participates in an implication has second even gap \(D=m-e-w\ge2G+2=4t\). Indeed \(D=2\) or 4 cannot be split into the two odd gaps of a four-mask. Fix \(e=2r\). The possible \(D\ge4t\) are \(4t,4t+2,\ldots,m-e-3\). The last value comes from \(w=3\); the first has \(3\le m-e-4t\le G\) whenever the list is nonempty. The number \(a\) of these values is \(J-r+1\) for \(1\le r\le J\), and zero afterwards. Write \(A_i\) for the switch with \(D=4t+2i\), \(0\le i<a\), and \(B_i\) for the switch with \(u=G+2+2i\), whenever it exists. Their scalar coordinates start in strict alternating order
+\[
+s(A_0)<s(B_0)<s(A_1)<s(B_1)<\cdots .
+\]
+The comparisons between successive distinct types all arise from actual four-masks: the middle odd gap \(v=D-u\) is \(G\) for \(A_i,B_i\) and \(G+2\) for \(A_{i+1},B_i\). Thus the alternating list through \(A_{a-1}\) is a chain of length \(2a-1\).
+
+There are \(a+t\) possible \(B_i\), since \(u\) ranges through the odd integers from \(G+2\) to \(m-e-2\). Its last two values leave too little room for two odd gaps and give isolated switches. Each of the \(t-1\) values from \(B_{a-1}\) through \(B_{a+t-3}\) lies above the whole chain: it is linked from \(A_{a-1}\) because \(u\le m-e-6\). They are pairwise incomparable since their scalars exceed that of every \(A\). If \(a=0\), there are no surviving edges at this \(e\). All additional edges lie in the transitive closure just described.
+
+The component with parameter \(a\) therefore admits \(2^{t-1}\) upward sets containing none of the chain, plus \(2a-1\) choices of a nonempty terminal chain segment that force all its maxima. The \(J\) components together contain \(\sum_{a=1}^J(2a+t-2)=J(J+t-1)\) switches. Every other unpinned triple is an isolated binary decision. This proves the product. The checker compares the transitive closure of these explicit chains and maxima with the directly generated implication graph.

@@ -50,3 +50,15 @@ gzip -dc investigation/square-packing-15-perfect.lrat.gz > /tmp/square15-full.lr
 ```
 
 This input has 122,742 variables and 1,418,688 clauses, SHA-256 `06909974c24567b04b9487104c8682c81539df4989dbd2d3d21bb909a7566f19`. The decompressed proof has SHA-256 `29ba201b85acc45dfdcb24b1ad462af69b994dc55f526843b4cf97a709b3811f`. The original solver trace can be regenerated with `cadical -q --lrat --no-binary /tmp/square15-full.cnf /tmp/fresh.lrat`. An independent replay validated its empty clause after 1,377,137 derivations. The bundled dependency core passed the same check with 162,938 derived clauses. Since a parity class contains 1096 necklaces, this proves equality. The nonconstant simple matching problem at this composite circumference imposes a different set of vertices.
+
+### Both constant necklaces deleted
+
+At $m=15$ every simple-independent set also avoids a perfect matching on the nonconstant necklaces, where there are 1095 vertices per side. Apply the same Hall equivalence within the nonconstant graph: the packing $K$ must omit both constant necklaces. A constant word label only joins a constant necklace to the one-minority necklace, so it cannot occur internally in such $K$. Conversely the internal labels of a packing omitting both constants are loop-retained independent and therefore simple-independent. A nonconstant parity class packs 1095 necklaces. To improve on it would require 1096, giving budget 28 after the two forced missing constant orbits have been accounted for. The [certified refutation](square-packing-15-simple.lrat.gz) replays in 53,502 steps:
+
+```sh
+python3 investigation/square_packing_cnf.py 15 0 --flow --nonconstant /tmp/square15-simple.cnf
+gzip -dc investigation/square-packing-15-simple.lrat.gz > /tmp/square15-simple.lrat
+/tmp/check-square15 /tmp/square15-simple.cnf /tmp/square15-simple.lrat
+```
+
+The 114,283-variable, 1,195,439-clause input has SHA-256 `c1216617493a3ee82c309bc1d0ff851d09f87145796fb181d4cfe99e25770c1a`; the decompressed proof has SHA-256 `e29083a0c9e9811482a059b5d2e3c859b23b91e41bd214e79a10a8221d24cfbe`.

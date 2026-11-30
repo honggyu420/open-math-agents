@@ -6,7 +6,7 @@ The upper bound uses the number of binary rotation necklaces of length 47. Since
 
 ## Reproduction
 
-The compressed file is 12,906,906 bytes. It unpacks to a Fibonacci-indexed membership table with 2,971,215,073 meaningful bit positions. From the research directory run
+The compressed file is 12,906,906 bytes. It unpacks to a Fibonacci-indexed membership table with 2,971,215,073 indexed positions, including the unused position zero. From the research directory run
 
 ```sh
 c++ -O3 -std=c++20 investigation/verify_descent_certificate.cpp -o /tmp/check-descent

@@ -7,14 +7,17 @@ from pathlib import Path
 from check_necklace_square_packing import necklace_ids
 
 
-def generate(m, excess, path, enforce_flow=False):
+def generate(m, excess, path, enforce_flow=False, nonconstant=False):
     ids, periods = necklace_ids(m)
     size, nvars = 1 << m, len(periods)
-    short = [i for i, period in enumerate(periods) if period < m]
+    short = [i for i, period in enumerate(periods)
+             if period < m and (period > 1 or not nonconstant)]
     target = len(periods) // 2 + excess
     budget = size // 2 - m * target + sum(m - periods[i] for i in short)
     assert budget >= 1
     clauses, charges = [], []
+    if nonconstant:
+        clauses.extend([(-ids[0] - 1,), (-ids[-1] - 1,)])
 
     def variable():
         nonlocal nvars
@@ -81,5 +84,6 @@ if __name__ == '__main__':
     parser.add_argument('excess', type=int)
     parser.add_argument('output', type=Path)
     parser.add_argument('--flow', action='store_true', help='assert the exact deficit circulation')
+    parser.add_argument('--nonconstant', action='store_true', help='exclude the two constant necklaces')
     args = parser.parse_args()
-    generate(args.circumference, args.excess, args.output, args.flow)
+    generate(args.circumference, args.excess, args.output, args.flow, args.nonconstant)
