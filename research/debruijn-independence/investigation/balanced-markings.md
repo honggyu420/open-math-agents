@@ -1,0 +1,66 @@
+# Rounding balanced necklace markings by directed cycle inequalities
+
+Let the word length be even, $n\ge4$, and let $m=n+1$. Regard each $n$-word $x$ as a directed edge $u\to v$ between its prefix and suffix of length $n-1$. The windows of a binary rotation necklace $C$ of length $m$ form a closed walk of length its primitive period $p_C$. Each word occurs once in the even-weight necklace partition and once in the odd-weight partition. Write $N$ for the total number of necklaces and $U=2^{n-1}-N/4$ for the loop-retained necklace bound.
+
+## Loop-retained rounding
+
+Mark a set $Y$ of word labels, requiring exactly $(p_C-1)/2$ marks on each necklace. Consecutive marks are allowed. This degree prescription is an ordinary bipartite $b$-matching on the necklace incidence graph. Give a context arc weight $w(x)=2\mathbf1_Y(x)-1$.
+
+**Theorem.** The bound $U$ is attained if and only if some such marking places at most half the edges of each directed context cycle in $Y$. More generally, if removing $k$ marks from a balanced marking makes this cycle condition hold, one can construct an independent set of size at least $U-k$.
+
+Write $Y'$ for the remaining marks and use its weights. A positive-weight directed closed walk exists exactly when there is a positive-weight directed cycle. In their absence let $h(v)$ be the maximum weight of a walk ending at $v$, admitting the empty walk. Deleting a closed subwalk of nonpositive weight can only improve a walk, so this integral maximum exists. It satisfies $h(v)-h(u)\ge w(x)$. In fact $0\le h\le n-1$: returning to the initial state by appending its $n-1$ bits costs at most $n-1$. These inequalities also give a finite test by longest-path relaxation from the zero labeling.
+
+Define the integer slack $s(x)=h(v)-h(u)-w(x)\ge0$ and color each state by $c=h\bmod 2$. Along a necklace that lost $r$ marks,
+$$\sum_{x\in C}s(x)=1+2r.$$
+Since $w$ is odd, the indicator of equal endpoint colors is $s(x)\bmod 2$, hence at most $s(x)$. There are at least $p_C-1-2r$ color changes on the closed walk; half go from 0 to 1. Select every arc from 0 to 1. No two selected arcs can be consecutive anywhere in the graph. Summing the per-necklace bound over both partitions counts every word twice and gives $U-k$. At $k=0$ the bound is sharp, with precisely one slack-one edge per necklace. Conversely any sharp independent set supplies $Y$ itself. On a directed cycle its marked edges are nonconsecutive and occupy at most half the positions.
+
+## Simple graph
+
+The upper bound is $U+1$. For each nonconstant necklace prescribe $(p_C-1)/2-A_C$ marks, where $A_C$ counts occurrences of constant $n$-words in one primitive period. Leave the two constant words unmarked. Fuse the two constant contexts into a single vertex, retaining the original word labels, and now put
+$$w(x)=2\mathbf1_Y(x)-1+b(u),\qquad b(u)=\mathbf1_{\{0^{n-1},1^{n-1}\}}(u).$$
+
+**Theorem.** The bound $U+1$ is attained if and only if there is a balanced marking with no positive-weight directed cycle in this fused graph. Clearing $k$ marks to achieve the condition gives a simple independent set of size at least $U+1-k$.
+
+Use the preceding longest paths and normalize the parity labeling to give the fused vertex color zero. At an ordinary state use $c$ as its incoming and outgoing color. At the two original constant states the incoming color is 0 and outgoing color 1. Select upward arcs, comparing the outgoing tail and incoming head, and additionally select the two constant words. Nonconstant arcs incident to a constant state cannot be selected. Thus the result is simple-independent.
+
+On a nonconstant necklace let $H_C$ count visits to constant contexts. The number of equal-color arcs $e_C$ is at most the sum of slacks, as the equality indicator is again the parity of the slack with these new weights. Telescoping gives
+$$e_C\le 1+2A_C-H_C+2r.$$
+Counting upward transitions around the circle, including the $H_C$ split transitions, gives exactly $(p_C-e_C-H_C)/2+A_C$ selected words. This is at least $(p_C-1)/2-r$. The two singleton necklaces contribute one each. Averaging the losses over the two partitions proves the bound. For necessity take the nonconstant words of a sharp simple set as $Y$. Give tails of selected nonconstant arcs color 0, heads color 1, and both constant states color 0. These prescriptions are compatible since a sharp simple set contains both constant words. Then $h=c$ satisfies $h(v)-h(u)\ge w(x)$ on every arc, including after fusion. [Sharpness and the split-color count](necklace-matchings.md)
+
+## Exact relation between the input and the rounded cut
+
+There is an edge-by-edge identity. Subtract an integer constant from $h$ so that $h=2t+c$ with $c$ the chosen coloring. In the simple case let $X$ denote only the nonconstant members of the rounded set; with loops retained let $X$ denote the whole cut. At every word,
+$$\mathbf1_X(x)=\mathbf1_{Y'}(x)+t(u)-t(v)+\lfloor s(x)/2\rfloor.$$
+Indeed $2\mathbf1_X=1+c(v)-c(u)-b(u)-(s\bmod2)$, with $b=0$ in the loop-retained convention. Substitute the definition of $s$. This proof never uses necklace balance. In particular the rounded cut has at least as many occurrences as $Y'$ on **every** closed directed walk simultaneously, including walks of lengths unrelated to $n+1$. Any nonnegative weights on arcs with equal total incoming and outgoing weight at every state have the same domination property.
+
+For a feasible *balanced* integral marking every slack is zero or one, so the last term vanishes everywhere. In that case $X$ and $Y$ have **identical** occurrence counts on every directed closed walk. Conversely, any binary marking differing from the nonconstant part of a sharp cut by an integral potential difference on the contexts (fused in the simple case) has the same balance and passes the cycle test. Thus the relaxation consists of complete equivalence classes under these potential differences. The reconstruction can be carried out by changing the marks on the edges crossing the successive level sets of $t$. Along each edge the difference of $t$ is in $\{-1,0,1\}$, so these boundaries are edge disjoint. On each boundary the currently marked entering arcs become unmarked and the unmarked leaving arcs become marked. This preserves the incidence counts at every step.
+
+## A quantitative cycle-packing certificate
+
+One can bound the loss without first finding marks whose deletion destroys *all* positive cycles. For a balanced marking $Y$ take the same graph and integer weights $w$, and let $P(Y)$ be the largest sum of weights of a collection of arc-disjoint directed cycles. The empty collection has weight zero. An ordinary unit-capacity maximum-cost circulation computes $P(Y)$.
+
+There is a rounded independent set within $P(Y)$ of the appropriate necklace bound. By circulation duality,
+$$P(Y)=\min_h \sum_{x:u\to v}\max(0,w(x)-h(v)+h(u)).$$
+The minimum can be taken over integral potentials. For a direct justification, choose an optimal integral circulation with capacities one. Its residual network has no positive directed cycle. Integral longest-path distances on the residual graph satisfy $h(v)-h(u)\ge w(x)$ on unused arcs and $h(v)-h(u)\le w(x)$ on used arcs by their reverse residual arcs. Summing over the circulation proves equality in the display.
+
+Now $s=\delta h-w$ may be negative. The edge identity still holds. Summing over all original words cancels the potential differences, since the context graph is Eulerian, also after fusion. For every integer $s$, $\lfloor s/2\rfloor\ge-\max(0,-s)$. Thus $|X|\ge |Y|-P(Y)$; in the simple case add the two constants. This gives a polynomially checkable bound for each proposed marking. At $P=0$ it recovers the exact test above.
+
+## What remains to construct
+
+The balance constraints alone have integral solutions in both conventions. Use an ordinary common-hole matching, pair successive windows between holes and alternate on the resulting even components; in the simple graph keep both constants on their unique path and then delete them from the marking. [Common-hole construction](necklace-holes.md)
+
+The relaxation $0\le y_x\le1$ satisfies *both* balance and the cycle inequalities at every order. In the loop-retained case take any perfect incidence matching $F$, set $y=(1-\mathbf1_F)/2$ and take $h=0$. In the simple case take a matching $F$ leaving exactly the four exceptional necklaces unmatched, and set $y=(1-b(u)-\mathbf1_F)/2$. Every word leaving a constant context is incident to an unmatched necklace: its completion can be chosen constant or with two adjacent minority symbols. Thus $y\ge0$ and the two constant words have $y=0$. The matching degree on each nonconstant necklace is $1-H_C+2A_C$, which verifies the balance equation. In both cases the arc weight is $-\mathbf1_F$. The unresolved step is to impose integrality and the cycle inequalities simultaneously.
+
+**Multiplicity.** In the loop-retained case one sharp cut yields at least
+$$2^{\lceil(2^{n-1}-N/2)/2\rceil}$$
+distinct roundable balanced markings, all with the same necklace slack matching $F$. Start with $h=c$ and $Y$ its upward arcs. A color-zero context with no outgoing edge of $F$ has all outgoing arcs marked and all incoming arcs unmarked. Independently raise any such contexts by two: update each marking indicator by the difference (head minus tail) of the height increments divided by two. Markings stay binary because no two of these contexts are adjacent. All necklace sums and all slacks are preserved. Alternatively lower any collection of color-one contexts with no incoming edge of $F$ by two. Each edge of $F$ rules out at most one context from the two collections together, since its endpoints agree in color. As $|F|=N/2$, the larger collection has at least the displayed exponent in size. Distinct subsets change distinct markings: their increment difference would otherwise be constant on the connected context graph and is zero on the opposite color. This gives exponentially many relaxed targets per sharp cut.
+
+The equal-color labels give a sharper count and an obstruction. Two consecutive distinct words belong to a common completed necklace, so a necklace matching can never contain both. Drop the two forced loops from $F$. Within each color the remaining arcs therefore run from pure sources to pure sinks and have undirected degree at most two, counting parallel edges. Orient the context graph by keeping the direction of marked arcs and reversing the others, temporarily omitting loops. For the sharp marking $S$ every edge between colors points from 0 to 1, and the only edges within either color are reversed matching edges. This orientation is acyclic with directed paths of length at most three.
+
+Fix one color class $V_i$. Starting from $Y=S$, change $Y$ by a potential difference of a zero-one labeling supported on $V_i$. The sign of the difference can be chosen so that edges to the other color always stay binary. An internal reversed matching edge then imposes just one weak ordering on its two bits. Complement the bit on all sinks of this internal orientation; the permitted labelings are in bijection with independent sets of the undirected internal matching-edge graph. (Isolated vertices are free.) This gives at least
+$$\max_i I(F[V_i]\setminus\{\text{loops}\})\ \ge\ 2^{2^{n-2}}(3/4)^{(N/2-2)/2}$$
+roundable markings for the very same slack matching. Indeed adding an edge reduces the number of independent sets by a factor of at most $4/3$: every old set containing both endpoints supplies four distinct old sets by optionally deleting either endpoint. The two color classes partition the vertices and all nonloop edges of $F$. A path component on $j$ vertices contributes $\mathrm{Fib}_{j+2}$ choices, and a simple cycle of length $j$ contributes $\mathrm{Fib}_{j-1}+\mathrm{Fib}_{j+1}$, taking $\mathrm{Fib}_1=\mathrm{Fib}_2=1$. Parallel edges impose just the one ordering.
+
+For any roundable balanced marking $Y$, its own orientation also has to be acyclic after omitting loops. Indeed along the oriented edges the reconstructing $h$ weakly increases. A step of height zero can occur only on a reversed slack-one edge, and two consecutive such edges are impossible. Since $0\le h\le n-1$, every directed path in this orientation has length at most $2n-1$. Short oriented paths alone do not suffice. At order six, in ascending binary order of the 32 contexts, assign the four ranks `13023311202030200113111322220323`. Mark each strictly increasing arc. Adjacent distinct contexts have different ranks, both necklace partitions meet the required quotas, and the orientation has height at most three. Nevertheless the primitive circle 001 has two marked steps out of three, which prevents rounding. The finite checker verifies this obstruction.
+
+The [finite checker](check_balanced_markings.py) enumerates all 114 balanced loop-retained markings at order four. Exactly 32 pass the directed-cycle test, including 30 containing two consecutive marks. In the simple graph 22 of 64 pass, including 16 containing consecutive marks. For instance, in decimal word labels, marking $\{1,5,9,12,13\}$ rounds to the sharp simple set $\{0,2,3,10,11,12,15\}$. Thus the search can admit actual adjacent input labels.
