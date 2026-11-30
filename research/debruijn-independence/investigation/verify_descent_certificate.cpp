@@ -51,10 +51,10 @@ static U64 necklace_count(U64 alphabet, int length) {
 class Verifier {
     int n, m;
     U64 low_mask;
-    std::array<U64, 46> fib{};
-    static constexpr int chunk = 11;
+    std::array<U64, 52> fib{};
+    static constexpr int chunk = 12;
     std::array<std::array<U64, 1 << chunk>, 4> ranks{};
-    std::array<int, 45> symbol{};
+    std::array<int, 49> symbol{};
     std::vector<unsigned char> bytes;
     U64 linear_count = 0, volume = 2, binary_necklaces = 2;
     U64 multidescent_masks = 0, repeated_masks = 0, loss_times_four = 0;
@@ -171,7 +171,7 @@ public:
     }
 
     void run() {
-        // All powers and Burnside numerators are at most m*2^m (m <= 43).
+        // All powers and Burnside numerators are at most m*2^m (m <= 47).
         linear_count = n/2+1;  // Nondecreasing words of even weight, constants included.
         for (int j = 0; j < n-1; ++j) count_linear(j, fib[j+2], j+1);
         necklaces(1,1);
@@ -193,7 +193,7 @@ int main(int argc, char** argv) {
         if (argc != 3) throw std::runtime_error("usage: verify_descent_certificate EVEN_ORDER RAW_FIBONACCI_BITMAP");
         size_t end = 0;
         int n = std::stoi(argv[1], &end);
-        if (argv[1][end] || n < 2 || n > 42 || n%2) throw std::runtime_error("expected an even order from 2 through 42");
+        if (argv[1][end] || n < 2 || n > 46 || n%2) throw std::runtime_error("expected an even order from 2 through 46");
         Verifier(n, argv[2]).run();
     } catch (const std::exception& err) {
         std::cerr << err.what() << '\n'; return 1;

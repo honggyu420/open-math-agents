@@ -1,9 +1,11 @@
 """Replay the 105^7 volume and cross-check sample fibers via physical word masks."""
+import argparse
 import gzip
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 from check_seven_switches import write_five_table
+import seven_selector
 from seven_selector import choose
 
 
@@ -35,15 +37,30 @@ def direct_sample(fixed, expected):
 
 
 if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--improved",action="store_true",help="also audit the second universal endpoint certificate")
+    args=parser.parse_args()
     source=Path(__file__).with_name("check_eight_density.cpp")
     with TemporaryDirectory() as directory:
         work=Path(directory)
         five,seven,binary,samples=(work/n for n in ("five","seven","check","samples"))
         write_five_table(five)
-        seven.write_bytes(gzip.decompress(source.with_name("universal-seven-switches.bin.gz").read_bytes()))
         subprocess.run(["c++","-O3","-std=c++17",str(source),"-o",str(binary)],check=True)
-        subprocess.run([str(binary),str(five),str(seven),str(samples)],check=True)
-        for row in samples.read_text().splitlines():
-            *fixed,expected=map(int,row.split())
-            direct_sample(tuple(fixed),expected)
-        assert len(samples.read_text().splitlines())==4
+        tables=["universal-seven-switches.bin.gz"]
+        if args.improved: tables.append("eight-density-switches.bin.gz")
+        for name in tables:
+            print(name,flush=True)
+            contents=gzip.decompress(source.with_name(name).read_bytes())
+            seven.write_bytes(contents)
+            seven_selector.repair_table=lambda:contents
+            choose.cache_clear()
+            if name=="eight-density-switches.bin.gz":
+                seven_check=work/"seven-check"
+                seven_source=source.with_name("check_seven_chambers.cpp")
+                subprocess.run(["c++","-O3","-std=c++17",str(seven_source),"-o",str(seven_check)],check=True)
+                subprocess.run([str(seven_check),str(five),"--repair",str(seven)],check=True)
+            subprocess.run([str(binary),str(five),str(seven),str(samples)],check=True)
+            for row in samples.read_text().splitlines():
+                *fixed,expected=map(int,row.split())
+                direct_sample(tuple(fixed),expected)
+            assert len(samples.read_text().splitlines())==4

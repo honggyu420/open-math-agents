@@ -1,5 +1,7 @@
 # The eight-descent layer and a finite obstruction to the old five-mark choices
 
+The [universal eight-descent theorem](universal-eight.md) now gives the same formula for every odd circumference coprime to 105. The constructions below retain the stronger unlimited five-block property in the stated finite range and identify which earlier choices must change to reach all orders.
+
 Write \(n=2h\) and \(m=n+1\). On the induced binary de Bruijn graph of words with at most eight descents, the exact independence number is
 \[
 \delta+\frac{h\sum_{j=1}^8\binom m{2j}+9\binom m{18}}m,
@@ -93,6 +95,20 @@ There is one joint cell for each unit-interval pair with distinct residues. Equa
 The rejected total is 590,423,792 of \(105^7=140,710,042,265,625\) equal-volume eight-point chambers. Actual admissible geometric coordinates lie off the 105-grid walls by coprimality. The eight gaps rooted at their unique even gap are \(2+2t_0,3+2t_1,\ldots,3+2t_7\). Uniformly choosing a necklace gives a uniform weak composition of \((m-23)/2\). Its normalized gap vector becomes equidistributed in the simplex; cyclic re-rooting at \(a\) permutes its gap coordinates and preserves volume. The exact chamber fraction is therefore the stated limiting density.
 
 Run `python3 investigation/check_eight_density.py` to reconstruct both public tables, execute the count, and independently check four nontrivial fixed-anchor fibers. The [second check](check_eight_density.py) inserts \(p\), re-normalizes all seven fractional ranks, inserts \(q\), realizes every resulting joint chamber at actual odd circumference 1,000,003, and tests **all eight physical deletions** against the original selector. It does not use the insertion criterion or the interval-product formula.
+
+## A second table leaves six exceptional anchor chambers
+
+An alternative [40,525-byte six-point endpoint table](eight-density-switches.bin.gz) uses the same five-mark rule, eligibility test and two-bit encoding as the original universal seven certificate. Of its 759,375 six-point chambers, 592,099 always retain the original leader, 92,386 always move, 71,787 follow the affine bit and 3,103 reverse it. The seven verifier checks that every move is legal and that **all** \(105^6\) pure-seven cells still pass. The five-block lifting argument consequently retains all masks on the original unlimited five-block family.
+
+For this table the eight-mark rule covers a limiting fraction
+\[
+\frac{140710015088706}{140710042265625}
+=\frac{56953114}{56953125}
+=0.9999998068587106\ldots
+\]
+of the eight-mark necklaces with one even gap. In other words the failed fraction is exactly \(11/56,953,125\). The conservative screen retains 242 coarse six-anchor chambers, and only **six** actually generate forbidden insertion pairs. Their total excluded volume is 27,176,919 fine cells. This volume equals 33 whole 15-grid eight chambers, irrespective of whether an individual chamber passes uniformly.
+
+Run `python3 investigation/check_eight_density.py --improved` for both tables. In addition to the complete seven proof and eight count on the new table, the independent integer checker visits all eight completions in four sample fibers and obtains discrepancy counts \(47/100950,92/100465,47/100465,47/100465\), matching the weighted count fiber by fiber. The SHA-256 of the compressed table is `e0ce38b6641163e37a3acb66dbd67914db914bd2a3ca68ec261c8655ddb9f3c8`. The distinct contextual change discussed above affects the lower five-mark rule and is not used for this density calculation.
 
 ## Finite construction through circumference 101
 
