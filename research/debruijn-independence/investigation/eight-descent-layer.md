@@ -72,6 +72,28 @@ For an old leader \(a\) (index 1) the observer \(a\) is exempt. For old leader \
 
 Consequently simultaneous coverage of eight requires forbidding specified ordered pairs of types in the insertion sequence for each \(R\). With the affine-score representation for seven, only two possible score crossings occur as \(z\) traverses this gap, since the six original affine scores are fixed and only \(z\)'s score changes.
 
+## The exact asymptotic density of the original rule at eight
+
+At every odd \(m\) coprime to 105, retain the [original seven rule](seven-point-switches.md) and admit each eight-mark/seven-odd-gap shape that passes the insertion test. Its choices on different admitted eight necklaces are independent once their lower layers are fixed. As \(m\to\infty\) through these circumferences, the fraction of **this one-even-gap eight-mark family** admitted by the single rule tends to
+\[
+\frac{140709451841833}{140710042265625}
+=\frac{20101350263119}{20101434609375}
+=0.9999958039683416\ldots .
+\]
+All eight shapes with fewer odd gaps already belong to the preexisting five-block family. The count concerns equally weighted descent-mask necklaces. It is neither a fraction of de Bruijn vertices nor a full eight-mark theorem.
+
+Root at \(a\) and normalize the circumference to 15. The six anchor marks \(R=(a,b,c,d,e,f)\) have \(15^5\) coarse chambers. In each chamber the possible insertion intervals for \(z\), bounded by 15-grid walls relative to these six marks, come in a fixed order. Conditional on the top and second affine scores among the fixed six, the inserted mark \(z\) crosses only those two scores. Its seven-point top-pair ranking, hence its type, is constant within each insertion interval cut by those two thresholds. The [counter](check_eight_density.cpp) initially allows every top pair and every threshold placement consistent with the individual strict-comparison bounds on the ordered fractional parts. It discards an anchor only when no forbidden pair occurs under this overestimate. Only 250 of the 759,375 anchor chambers survive. Exact refinement confirms that every one of the 250 permits at least one failure.
+
+Refine each surviving anchor's five ordered fractional parts on a grid of seven. There are \(7^5\) equal-volume possibilities. In coordinates of circumference 630, a representative then has a distinct residue modulo six for each of its six points. The original insertion walls and both affine thresholds are integers in this representation: an affine crossing for anchor index \(i=0,\ldots,5\) is at \(R_i+90(6-i)\). Open unit intervals classify single insertions relative to the complete 105 grid. For a forbidden earlier/later pair of disjoint type intervals, let \(P,Q\) count the unit intervals they contain, and \(P_s,Q_s\) the counts whose left ends have residue \(s\bmod6\). Their contribution is
+\[
+PQ+\sum_{s=0}^{5}P_sQ_s.
+\]
+There is one joint cell for each unit-interval pair with distinct residues. Equal residues allow both relative orders of the two new fractional parts. No pair in the same type interval can be forbidden, by the insertion criterion. Counting earlier insertions by their two Boolean properties \([k(p)=0],M(p)\) accumulates these products without listing all eight cells.
+
+The rejected total is 590,423,792 of \(105^7=140,710,042,265,625\) equal-volume eight-point chambers. Actual admissible geometric coordinates lie off the 105-grid walls by coprimality. The eight gaps rooted at their unique even gap are \(2+2t_0,3+2t_1,\ldots,3+2t_7\). Uniformly choosing a necklace gives a uniform weak composition of \((m-23)/2\). Its normalized gap vector becomes equidistributed in the simplex; cyclic re-rooting at \(a\) permutes its gap coordinates and preserves volume. The exact chamber fraction is therefore the stated limiting density.
+
+Run `python3 investigation/check_eight_density.py` to reconstruct both public tables, execute the count, and independently check four nontrivial fixed-anchor fibers. The [second check](check_eight_density.py) inserts \(p\), re-normalizes all seven fractional ranks, inserts \(q\), realizes every resulting joint chamber at actual odd circumference 1,000,003, and tests **all eight physical deletions** against the original selector. It does not use the insertion criterion or the interval-product formula.
+
 ## Finite construction through circumference 101
 
 Begin with the [universal seven table](seven-point-switches.md). A newly exposed eight-mark necklace has uniquely determined even gap, so rooting at its counterclockwise endpoint lists it once. Its gaps are \(2+2t_0,3+2t_1,\ldots,3+2t_7\), with \(\sum t_i=(m-23)/2\). This gives \(\binom{(m-9)/2}{7}\) cases when \(m\ge23\). Test all eight possible leaders against every upper deletion, using the actual seven-mark selector throughout.

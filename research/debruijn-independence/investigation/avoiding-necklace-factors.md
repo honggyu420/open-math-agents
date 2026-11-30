@@ -27,3 +27,9 @@ of $\sum_{C\text{ left}}b_C$, where $N$ is the total number of necklaces. To see
 This proves the full balanced degree prescription even at composite circumference $9$. At word lengths $32$ and $34$ the possible edge deficit is respectively at most $31$ and $5$. In general it is $O(2^{m/3}/m)$: the numerator is $\sum_{j=1}^{m-1}2^{\gcd(m,j)-1}$ by orbital counting on odd-weight tuples. At most two terms have greatest common divisor $m/3$, and all other terms have divisor at most $m/5$. These are bounds on the balanced marking problem with a specified forbidden independent set; the directed-cycle restrictions are additional.
 
 The [checker](check_avoiding_factors.py) verifies the flow on every simple-independent set at order four and on reproducible larger examples, and verifies the sharp obstruction at each tested prime circumference.
+
+## A direct formula for the fractional factor
+
+For the half-degree construction there is also a proof on the context graph alone. Delete the constants from the forbidden set and give a context color one if it is the head of a remaining forbidden word, zero otherwise. Independence ensures that each forbidden arc goes from zero to one. On each word $x:u\to v$ put
+$$f(x)=(1+c(u)-c(v))/2.$$
+This lies in $[0,1]$, vanishes on every remaining forbidden word and has incident sum $p_C/2$ on each necklace by telescoping. In the simple convention the capacity demanded at both constant necklaces is zero, so their incident labels can be dropped when taking the final integral factor. Substituting this explicit $f$ in the cut bound above gives the same prime packing and composite deficit.
