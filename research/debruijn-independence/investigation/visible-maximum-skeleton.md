@@ -5,7 +5,7 @@ A local refinement of the [one-third construction](long-gap-skeleton.md) also wo
 **Propagation.** The rule obeys both lower endpoint implications everywhere. For a lower 01, the zero must have an anchor. If this is an ordinary gap of length greater than $m/3$, the old wave argument applies; the neighboring lower window cannot have certified a smaller maximum, since its expansion sees a long gap. If the zero instead certifies $M$, either of the two larger windows centered at this cell or its neighbor contains the entire certifying word. Of the old residual $e$, two new odd gaps of length at least three and an even gap of length at least two must be paid. Each new ordinary gap is at most $e-5\le M-2$. Thus the same first largest entry is still certified at both larger centers, including in the presence of ties. Its distance from its old center changes by zero at the same center and by one in either direction at the adjacent center. With the increase of radius both new bits are therefore respectively one and zero. This proves the required transition.
 
 **Terminal certificate.** A pure mask passes the one-defect test if it has a gap longer than $m/3$, or meets both of these conditions:
-   
+
 1. For $M$ the largest gap, every adjacent pair leaving at least one occurrence of $M$ outside the pair has sum at most $M+3$.
 2. Exactly one of the circular index distances between successive occurrences of $M$ is odd. For one occurrence this distance is the full odd circumference in gap indices, and for two occurrences the condition is automatic.
 
