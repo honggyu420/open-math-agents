@@ -158,6 +158,7 @@ void pack(const char* model_path,const char* output_path) {
     if(!out) throw std::runtime_error("writing ranks failed");
 }
 
+#ifndef SKELETON_ENUMERATION_ONLY
 int main(int argc,char**argv) {
     try {
         if(argc<3) throw std::runtime_error("emit M [seed] | pack M model ranks [seed]");
@@ -170,3 +171,4 @@ int main(int argc,char**argv) {
         } else throw std::runtime_error("emit M [seed] | pack M model ranks [seed]");
     } catch(const std::exception& e) {std::cerr<<e.what()<<'\n'; return 1;}
 }
+#endif

@@ -136,7 +136,7 @@ int main(int argc, char **argv) {
     try {
         if (argc != 3) throw std::runtime_error("usage: check-tilings M RAW-RANKS");
         int m = std::stoi(argv[1]);
-        if (m < 5 || m > 61) throw std::runtime_error("expected prime from 5 to 61");
+        if (m < 5 || m > 67) throw std::runtime_error("expected prime from 5 to 67");
         for (int p=2; p*p<=m; ++p)
             if (m%p == 0) throw std::runtime_error("prime required");
         std::ifstream input(argv[2], std::ios::binary);
