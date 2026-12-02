@@ -24,9 +24,9 @@ def check(m):
         roots = [g[i:] + g[:i] for i in range(k)]
         one = [(leader - i) % k % 2 for i in range(k)]
         active.update(u for u, bit in zip(roots, one) if bit)
-        if k <= 5:
-            scores = [sum(u[::2]) - sum(u[1::2]) for u in roots]
-            assert not any(bit and s == max(scores) for bit, s in zip(one, scores))
+        scores = [sum(u[::2]) - sum(u[1::2]) for u in roots]
+        peak = max(scores)
+        assert not any(bit and s == peak for bit, s in zip(one, scores))
 
     for a in range(3, m - 5, 2):
         for b in range(3, m - a - 2, 2):
@@ -36,20 +36,14 @@ def check(m):
                 add(g, scores.index(min(scores)))
 
     for r in range(1, (m + 1) // 2):
-        take_first = True
         for k in range(5, m // 3 + 1, 2):
             sites = sorted(i * r % m for i in range(k))
             g = gaps(m, sites)
             if not feasible(g):
                 continue
-            if k == 5:
-                if 4 * r < m:
-                    take_first = g[-1] < g[0]
-                else:
-                    assert 3 * r > m
-                    take_first = g[0] > g[1]
-            winner = 0 if take_first else (k - 1) * r % m
-            add(g, sites.index(winner))
+            leader = min(range(k), key=lambda i: k * sites[i] - m * i)
+            assert sites[leader] in (0, (k - 1) * r % m)
+            add(g, leader)
 
     for g in active:
         total = g[0] + g[-1]
