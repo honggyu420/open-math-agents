@@ -21,14 +21,14 @@ def tables(directory):
     return endpoint,{v for v, in struct.iter_unpack("<Q",raw)}
 
 
-def make_selector(directory=None):
+def make_selector(directory=None, table_data=None):
     """Return a rotation-equivariant selector for sorted nonempty descent masks.
 
     Its domain is every mask of at most eight marks and every mask with at
     most three odd gaps, at odd circumference coprime to 105.
     """
     if directory is None: directory=Path(__file__).resolve().parent
-    table,geometries=tables(directory)
+    table,geometries=tables(directory) if table_data is None else table_data
     def old_scan(m,marks):
         runs=blocks(m,marks)
         reps=tuple(r[-1]%m for r in runs)
