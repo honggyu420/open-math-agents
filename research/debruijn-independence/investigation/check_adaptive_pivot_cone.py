@@ -110,4 +110,3 @@ def check(a,b):
 if __name__=='__main__':
     for a,b in CHAMBERS:
         check(a,b)
-
