@@ -6,10 +6,10 @@ import gzip
 ROOT=Path(__file__).resolve().parent
 
 
-def check(m, strong):
+def check(m, strong, source=None):
     p=m//3
     n=m-1
-    data=gzip.decompress((ROOT/f'forest-three-block-global-{m}.bits.gz').read_bytes())
+    data=gzip.decompress((ROOT/(source or f'forest-three-block-global-{m}.bits.gz')).read_bytes())
     assert len(data)==2**(n-3)
     selected={w for w in range(2**n) if data[w//8]>>(w%8)&1}
     necklaces=sum(2**gcd(m,i) for i in range(m))//m
@@ -50,3 +50,4 @@ def check(m, strong):
 if __name__=='__main__':
     for size in (9,15,21):
         check(size,size<21)
+    check(21,True,'forest-full-frame-21.bits.gz')
