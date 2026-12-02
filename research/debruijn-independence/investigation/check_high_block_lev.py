@@ -53,4 +53,3 @@ if __name__=='__main__':
         check(*example)
     for s in range(1,7):
         large_geometry(s)
-

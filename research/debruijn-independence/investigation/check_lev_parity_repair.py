@@ -65,4 +65,3 @@ if __name__=='__main__':
         m=next(two*t-1 for t in range(129,1000,2)
                if all((two*t-1)%q for q in range(2,isqrt(two*t-1)+1)))
         check(m)
-

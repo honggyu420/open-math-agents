@@ -94,4 +94,3 @@ if __name__=='__main__':
     election=Election()
     overlap(election)
     direct(election)
-

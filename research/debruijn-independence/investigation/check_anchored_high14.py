@@ -102,4 +102,3 @@ if __name__=='__main__':
     shifted[5]+=2
     chamber_check(m,tuple(shifted),rows,assignments)
     short_arc()
-

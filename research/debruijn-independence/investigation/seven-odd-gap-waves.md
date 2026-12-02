@@ -7,6 +7,8 @@ Let \(n=2h\), \(m=n+1\), and \(\gcd(m,105)=1\). On a word of length \(n\), list 
 \quad K=\frac{2z^3}{1-3z^2},\qquad O=\frac{2z^3}{(1-z^2)^2}.
 \]
 
+At word length 66 this enlarged graph contains **48,087,265,431,031,515,904 vertices**, 65.17% of all binary words, and its simple independence number is **23,705,541,259,911,241,270**. The five-odd-gap graph at the same order contains 27.31% of the words. Here the vertex count is one plus twice the loop-retained independence number plus half the number of admitted full necklaces.
+
 In particular every word with at most eight descents is covered. Simultaneous sharpness on the induced graph with this cardinality bound gives
 
 \[
@@ -48,6 +50,9 @@ The certificate has 759,375 uncompressed bytes, consisting entirely of zeros and
 c++ -O3 -std=c++17 investigation/check_seven_wave_chambers.cpp -o /tmp/check-seven-wave-chambers
 gzip -dc investigation/seven-wave-chambers.bin.gz | /tmp/check-seven-wave-chambers
 python3 investigation/seven_wave_selector.py
+python3 investigation/check_seven_wave_counts.py
 ```
 
 The [physical evaluator](seven_wave_selector.py) implements the rule and the general lift. Its test checks every single-mark nonwinner deletion and an arbitrary rotation on sampled physical masks at prime and composite circumferences. The sampled masks included 37-mark examples. The proof of universality is the exact chamber verification and the exceptional-cell argument above.
+
+The [count verifier](check_seven_wave_counts.py) reads bits of the linear word or rooted circular word in sequence, tracking the first and last descent parities and their internal changes. It independently counts the admitted graph vertices and primitive full necklaces at every admissible even order through 150, and compares both counts with the displayed series.
