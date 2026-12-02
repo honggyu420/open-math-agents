@@ -1,0 +1,20 @@
+# Reconciling two nine-circle rows at any single shared window
+
+For every odd circumference coprime to 105 there is one universal lower endpoint table with sharpness on the [seven-odd-gap and long-gap union](seven-wave-all-long.md) and the following additional property. For any eight-mark one-even-gap mask, there exists an endpoint choice which can be extended to a permissible row on **each** of its pure nine-mark completions. In this statement the common choice on that one mask is fixed; each completion can choose the rest of its row independently. Thus any pair of nine circles can agree at one specified shared window. Compatibility among many shared windows simultaneously remains open. The [previous individual-circle table](nine-local-extension.md) necessarily failed this stronger condition on the [two completions at circumference 79](nine-shared-window-obstruction.md).
+
+Keep the same lower construction and seven-affine exceptional cell, replacing its radius-two bit table by [this compressed stream](nine-pairwise-extendible.bin.gz). The raw SHA-256 is `fb4762607b717cc0fbbd45e109864f86efc2f472ab4d1934d30bcbe8a67c8ec7`. The seven-point and long-gap verifiers replay unchanged. The [single shared-window verifier](check_nine_shared_extension.cpp) checks all local nine-circle rows and their additional requirements on individual windows.
+
+Given a fixed clockwise seven-gap ordinary word \(W\) at an eight-mark mask, the three consecutive radius-two subwords of length five have bits \(l,c,r\) already fixed by \(W\) itself. A lower rise between \(l,c\) requires upper bit zero at the center. A lower rise between \(c,r\) requires bit one there. These cases are mutually exclusive. Any nine-circle containing this same window therefore imposes the same implication when one of them occurs, and every locally admissible row meets it.
+
+Otherwise the bit is free as far as these three lower bits are concerned. Project the set of every circle's permissible one-defect rows to the bit at its occurrence of \(W\). The projection is then a nonempty subset of \(\{0,1\}\). The only obstruction to a common choice on \(W\) is that one completion projects to \(\{0\}\) and another to \(\{1\}\). The checker rules this out even across all seven-gap words in the same fifteen-grid cell whenever the direct lower implications leave that bit free. Compute the cell by rebasing its eight points at the start of \(W\), sorting the seven positive fractional parts of their fifteenfold coordinates and recording their integer bins in that order. There are \(15^7=170,859,375\) possible addresses.
+
+For each of the \(15^8=2,562,890,625\) rooted nine-point cells, the verifier considers every possible filling of its exceptional lower bits. For an actual lower pattern, it enumerates all 18 one-defect upper rows. Keep precisely those with a fall at every lower rise and record any additional forced bit at a free position. At each seven-gap address take the union of all such demands. Exactly 4,540,101 addresses receive an added zero demand, 4,765,700 receive an added one demand, and no address receives both. On an address with no demand either value is locally possible for every completion where the direct implications leave it free. Choosing the demanded bit whenever needed thus gives the claimed single-window extension. The checker performs a universal test even across independent fillings of the exceptional lower slots.
+
+For reproduction use the following commands, together with the two earlier seven-point and long-gap replays using the same stream.
+
+```sh
+c++ -O3 -std=c++17 investigation/check_nine_shared_extension.cpp -o /tmp/check-nine-shared-extension
+gzip -dc investigation/nine-pairwise-extendible.bin.gz | /tmp/check-nine-shared-extension
+```
+
+A row can put a correlation between several positions even when each of their one-coordinate projections allows a prescribed value. Consequently simultaneous fixing of all of the single-window choices above is a strictly stronger extension test than the one just proved.
