@@ -22,3 +22,21 @@ Let five odd gaps lie in a sufficiently small fixed relative neighborhood of $m/
 Consequently no unrestricted sharp set can preserve all these prescribed four-descent memberships. There are $\Omega(m^4)$ possible ordered gap lists by freely choosing four odd lengths in a smaller neighborhood, and $\Omega(m^5)$ decorations for each. In the event of a fivefold rotation stabilizer, one can count only the open subregion with a unique longest gap; every circle there is primitive. Identifying changes of marked root costs at most a factor of five. Each linear word has just two binary completions. Hence any unrestricted sharp set, if it exists, changes $\Omega(m^9)$ memberships, a positive fraction among the $\binom m9$ words with four descents. This obstruction applies to these choices on the long-gap family and allows unrestricted dependence on ascents elsewhere.
 
 The [exhaustive verifier](check_visible_maximum_skeleton.py) enumerates the selected words, checks every de Bruijn edge under both loop conventions, and independently computes the optimum along each vertex-restricted necklace in its primitive period. All even orders through 22 were checked. At orders 16 and 18 this analytic rule covers the full graph. At order 20 it covers 952,060 vertices with simple maximum 454,387; at order 22 it covers 4,152,320 vertices with simple maximum 1,986,516.
+
+## An exponential cost for every forbidden chamber
+
+More generally, fix $k$ and an open subset of the normalized positive $k$-gap simplex, and fix an attainable list of gap parities. Suppose that at all sufficiently large odd $m=n+1$ a deletion-hereditary family excludes every $k$-mask in this chamber with these parities. If $V_n$ is the set of binary words whose visible descent mask belongs to the family, then
+\[
+ \limsup_{n\to\infty}|V_n|^{1/n}\le 2(3/4)^{1/k}.
+\]
+The same bound holds along any sequence of orders on which the hypothesis holds.
+
+Choose one interior gap vector and view its marked positions on the unit circle. Choose a fixed large $B$ and $k$ distinct bin offsets in the equal grid of $B$ bins so that one site anywhere in each indicated bin gives a gap vector in the chamber. The same holds for every cyclic translation of the offsets. Rounding to the integer grid of $m$ sites preserves the claim for sufficiently large $m$ because of the open margin. In each translate two complementary assignments of coordinate parities to its $k$ bins realize the desired successive gap parities. This remains true across the closing gap; an odd wrap changes the parity relation there.
+
+Given a uniformly random binary word, label each bin by which start parities have an occurrence of $10$ wholly inside that bin. Discard the at most two end positions not available as internal starts. If a translate and one of its two assignments has every required parity present, the word contains a forbidden submask. For an admitted word each of the $2B$ translates with parity assignment must therefore meet some missing bin/parity incidence. A fixed missing incidence can serve at most $k$ of these requirements: for each role of the bin there is one translate, and only one of its two complementary assignments requests that parity. In total at least $2B/k$ incidences are missing.
+
+A bin has $\ell=m/B+O(1)$ word bits. For either fixed parity it has $\ell/2+O(1)$ disjoint eligible bit pairs, so the probability of that parity missing is at most $(3/4)^{\ell/2-O(1)}$. If both parities are missing, the bin is monotone, of probability $(\ell+1)2^{-\ell}$, up to a constant factor for discarded endpoints. In particular it costs at most a polynomial factor times $(3/4)^\ell$. Distinct bins use disjoint bits. Taking a union bound over at most $4^B$ assignments of the missing incidences gives
+\[
+ |V_n|/2^n \le m^{O(B)}(3/4)^{m/k}
+\]
+with $B$ fixed independently of the word length. This proves the root bound. Applied to the five-gap chamber above, it holds for any hereditary sharp selector preserving the prescribed four-descent choices, regardless of the rule used at higher layers.
