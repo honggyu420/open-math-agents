@@ -18,11 +18,13 @@ No changed word counted this way can be reused. A start omission recovers its ro
 
 Let $U$ be the unrestricted necklace upper bound in the chosen loop convention. For any full-graph independent set $S$, let $T$ count its disagreements with this three-block membership rule over all four-descent words. Then
 $$
-T+4(U-|S|)\ \ge\ 4N_m.
+T+4(U-|S|)\ge 4N_m.
 $$
 Indeed, on one of the primitive obstructed circles let $k$ of the five original start zeros be selected by $S$. Their paired end omissions must be zero, so there are at least $2k$ changed words. At most $2k$ of the five arcs have unequal endpoint bits. Every other arc has odd length and contributes an equal adjacent pair. Thus the local necklace deficit $d$ is at least $2-k$: the number of $00$ bonds on an odd independent cycle is $1+2d$. Consequently the local disagreement count plus $2d$ is at least four. The start/end injections let the disagreements sum without repetition. All local deficits are nonnegative, and their sum over **all** binary necklaces, including the constant-circle capacities of the chosen convention, is $2(U-|S|)$ by the two completions per word.
 
 At order 32, $N_{33}=95{,}808$. A full-graph independent set keeping all the prescribed four-descent bits must therefore fall short of $U$ by at least **95,808**. The [verified full-graph construction with deficit 791](forest-order32-quotient-rephasing.md) must disagree on at least $383{,}232-4\cdot791=380{,}068$ four-descent words.
+
+The [direct order-32 comparison](check_packet_order32_disagreement.py) gives **7,133,978 actual disagreements** on the 38,567,100 four-descent words, or 18.4976%. Among them 3,643,705 are selected only by the three-block rule and 3,490,273 only by the full-graph certificate. Both select 15,400,045 and neither selects 16,033,077. The checker groups words by 20,475 visible descent masks. For 36,731,476 words the packet membership is already determined on the whole mask; it enumerates the other 1,835,624 decorations and applies the archived and rephasing repair toggles on this layer. The two loop conventions agree at four descents. Run with `--direct-decoration-check` to compare every decoration-dependent bit with the reference packet evaluator.
 
 ## Finite and asymptotic counts
 
